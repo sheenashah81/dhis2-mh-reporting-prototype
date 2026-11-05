@@ -1,0 +1,32 @@
+# Local DHIS2 for the prototype. Bound to this computer only (127.0.0.1).
+# The PostGIS image is a community multi-architecture build, used because the
+# official image has no Apple silicon (arm64) version.
+services:
+  db:
+    image: imresamu/postgis:16-3.4
+    environment:
+      POSTGRES_USER: dhis
+      POSTGRES_DB: dhis2
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - dhis2-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dhis -d dhis2"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    image: dhis2/core:2.43.2.1
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dhis.conf:/opt/dhis2/dhis.conf:ro
+    environment:
+      JAVA_OPTS: "-Xms512m -Xmx2g"
+
+volumes:
+  dhis2-db:
