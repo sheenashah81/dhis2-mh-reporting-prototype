@@ -34,8 +34,8 @@ In a real deployment the hierarchy would continue: National, District, Facility.
 ## Clinic reporting form (design only, no values)
 A monthly facility form "Perinatal mental health screening at antenatal care" with example elements: first antenatal visits, women screened for depression, women screening positive, women referred or supported. It also records two validation rules (screened cannot exceed first visits; positive cannot exceed screened) and three user roles (clinic data entry, district reviewer, national viewer). It is documented here and in the admin notes only. No facility is created and no figures are entered.
 
-## Dashboard
-- Map of antenatal care coverage, latest survey year per country.
+## Dashboard (built 2026-11-05)
+- Map of antenatal care coverage, latest survey year per country (not yet built: needs country boundaries).
 - Line or point chart of suicide mortality by country.
 - Table of population 0-14.
 - A text box that states sources, licences and that values are survey-based and sparse.

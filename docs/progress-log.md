@@ -12,3 +12,4 @@
 | 2026-11-05 | Organisation units (1 root, 8 countries), 3 data elements, 1 yearly data set and 449 values created in local DHIS2 by script; counts match the CSV files; metadata exported to data/dhis2-metadata.json | scripts/verify_dhis2.py | Analytics tables, dashboard, roles and validation rules |
 | 2026-11-05 | Build sequence written down for rebuilding and for the case study | docs/build-sequence.md | Analytics tables and dashboard |
 | 2026-11-05 | Analytics tables generated; yearly queries verified against the source values; fix recorded (data output period types) | docs/local-setup.md | Build the dashboard |
+| 2026-11-05 | Dashboard built by script (3 visualisations and a sources text); analytics row counts 65, 176, 48 match the data. Map not built: no boundary geometry | scripts/build_dashboard.py | Review on screen; geometry for the map; roles and validation rules |

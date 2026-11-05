@@ -15,8 +15,10 @@ The order in which this prototype is built, with the file that records each step
 | 9 | Verify against the CSV files and export the metadata | Counts match; metadata exported | `scripts/verify_dhis2.py`, `data/dhis2-metadata.json` |
 | 10 | Include Yearly in the data output period types, then generate the analytics tables | Charts, maps and tables can read the values; Kenya prenatal care 2014, 2015 and 2020 return 95.5, 93.7 and 92.8, matching the source | `scripts/build_dhis2.py` (final step) |
 
+| 11 | Create three visualisations and the dashboard | Dashboard "Open indicators: prenatal care and mental health context": prenatal care table by survey year, suicide mortality line chart, population table, sources and limits text. Analytics rows returned: 65, 176 and 48, matching the data | `scripts/build_dashboard.py` |
+
 ## Still to build
-11. Dashboard: map of prenatal care coverage, chart of suicide mortality, table of population 0-14, a text box with sources and limits.
+11. Map of prenatal care coverage: needs country boundaries (Natural Earth, public domain) loaded as geometry; the organisation units currently hold none.
 12. User roles and validation rules for the clinic form design.
 13. Monitoring and evaluation framework for the tool (`docs/me-framework.md`).
 14. Data exchange script and case study PDF.
