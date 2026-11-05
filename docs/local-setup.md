@@ -28,3 +28,9 @@ Version 2.43.2.1 reported by `/api/system/info`; 0 organisation units (empty dat
 Both scripts are safe to re-run: items carry fixed identifiers derived from their codes, so a re-run updates in place. Set `DHIS2_PASSWORD` if the admin password has been changed.
 
 Verified 2026-11-05: 1 root and 8 country organisation units, 3 data elements, 1 yearly data set, 449 values (prenatal care 65, suicide mortality 176, population 0-14 208), matching the CSV files exactly.
+
+## Analytics tables
+A new DHIS2 database has no "data output period types" set, so analytics queries by year fail with `column ax.yearly does not exist` and return no rows. `scripts/build_dhis2.py` adds Yearly to that setting (`POST /api/configuration/dataOutputPeriodTypes`) and regenerates the analytics tables. Verified 2026-11-05: Kenya prenatal care 2014, 2015 and 2020 return 95.5, 93.7 and 92.8; the 2018 values for Nigeria, Jordan and Bangladesh return 67, 97.6 and 81.9, as in the source CSV.
+
+## Finding apps
+The nine-dot menu in DHIS2 2.43 is a search box that lists only eight "Top apps". Choose **Browse apps** or type the app name. Direct addresses: `/apps/data-visualizer`, `/apps/maintenance`, `/apps/metadata-management`, `/apps/data-administration`, `/apps/maps`, `/apps/dashboard`.

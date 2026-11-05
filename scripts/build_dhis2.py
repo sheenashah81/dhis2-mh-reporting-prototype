@@ -9,6 +9,7 @@ import csv
 import hashlib
 import json
 import os
+import time
 import urllib.request
 from pathlib import Path
 
@@ -41,7 +42,8 @@ def call(method, path, body=None):
     )
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
-            return json.load(response)
+            text = response.read().decode()
+            return json.loads(text) if text.strip() else {}
     except urllib.error.HTTPError as error:
         raise SystemExit(f"{method} {path} failed: {error.code} {error.read().decode()[:1500]}")
 
@@ -99,4 +101,22 @@ def main():
     print("values:", result["response"]["status"], result["response"]["importCount"])
 
 
+def build_analytics():
+    """Tell DHIS2 to include Yearly columns in its analytics tables, then rebuild them.
+
+    A new DHIS2 database has no 'data output period types' set, so queries by year
+    fail until Yearly is added. This is a system setting, not data.
+    """
+    call("POST", "/api/configuration/dataOutputPeriodTypes", [{"name": "Yearly"}])
+    job = call("POST", "/api/resourceTables/analytics")["response"]
+    for _ in range(90):
+        time.sleep(4)
+        status = call("GET", "/api/system/tasks/ANALYTICS_TABLE/" + job["id"])
+        if status and status[0].get("completed"):
+            print("analytics:", status[0]["message"])
+            return
+    raise SystemExit("analytics tables did not finish in time")
+
+
 main()
+build_analytics()
