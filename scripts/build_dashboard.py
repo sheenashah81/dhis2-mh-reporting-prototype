@@ -43,9 +43,9 @@ def visualization(code, name, kind, element, periods, columns, rows, filters, **
                                 "dataElement": {"id": uid(element)}}],
         "organisationUnits": [{"id": uid(c)} for c in COUNTRIES],
         "periods": [{"id": str(p)} for p in periods],
-        "columns": [{"dimension": d} for d in columns],
-        "rows": [{"dimension": d} for d in rows],
-        "filters": [{"dimension": d} for d in filters],
+        "columnDimensions": list(columns),
+        "rowDimensions": list(rows),
+        "filterDimensions": list(filters),
         "showData": True, "hideEmptyRows": True, "legend": {"showKey": False},
         **extra,
     }
