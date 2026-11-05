@@ -7,8 +7,13 @@ Independent portfolio prototype: an adolescent mental health reporting system co
 
 Companion to the CAMH accountability tracker (separate repository, https://github.com/sheenashah81/camh-accountability-tracker). This project is separate and shares no code with it.
 
+## Data approach (decided 2026-11-05)
+Real, open, country-level indicators, each with a citation, source URL, licence check and "retrieved on" date, as in the CAMH tracker. Organisation units: a global root with the tracker's eight countries below it. Candidate indicators: suicide mortality and population 0-14 (WHO via World Bank, CC BY 4.0, already held in the tracker repo) and antenatal care coverage. Facility-level reporting does not exist as open data, so the perinatal mental health clinic reporting form (data elements, validation rules, user roles) is a labelled design with no invented values. The public DHIS2 demo (Sierra Leone training database, generated numbers) is used only for configuration practice; its figures are never presented as real.
+
+Licence status for antenatal care (checked 2026-11-05): World Bank SH.STA.ANVC.ZS "Pregnant women receiving prenatal care (%)", CC BY 4.0, sources UNICEF and DHS Program, 1984-2021: confirmed on the indicator page. WHO GHO "antenatal care coverage, at least four visits": the indicator page names no licence; WHO terms of use and permissions pages not yet read: unconfirmed, do not load. UNICEF Data Warehouse: terms not found: unconfirmed, do not load. Record each check in `data/licence-check.md`.
+
 ## Ground rules
-- All data is demo or illustrative and is labelled as such everywhere. Never use real patient or personal data, real facility names presented as real reporting, or official logos.
+- Real data only where its licence is confirmed and recorded. Anything illustrative (for example form examples) is labelled "illustrative" in the data and on screen. Never use real patient or personal data, real facility names presented as real reporting, or official logos.
 - Never claim a deployed system, a national rollout, or a real health information exchange (HIE). The data exchange part is a small demonstration of two systems sharing data through a standard interface.
 - Build on the public DHIS2 demo (https://play.dhis2.org) first; it resets periodically, so every configuration step is recorded in `docs/` (screenshots in `evidence/`, exported metadata in `data/`) so it can be rebuilt.
 - Record limitations honestly, including which parts are simulated.
@@ -36,4 +41,4 @@ Commit after each completed task with a short imperative summary line. Commit tr
 `docs/` design, framework and progress log · `evidence/` screenshots · `data/` exported DHIS2 metadata and illustrative data · `scripts/` API and analysis scripts.
 
 ## Current status
-Started 2026-11-05. Nothing built yet. Next: explore the DHIS2 demo, then design the organisation unit hierarchy and data set.
+Started 2026-11-05. DHIS2 demo explored (version 2.43.2.1; Sierra Leone training database, District level with 13 districts). Data approach decided and antenatal care licences checked (see Data approach). Next: confirm the WHO licence, choose the indicators, design the organisation unit hierarchy and data set.
