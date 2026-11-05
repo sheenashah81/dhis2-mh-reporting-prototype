@@ -1,6 +1,6 @@
 """Retrieve antenatal care coverage (World Bank SH.STA.ANVC.ZS) for the eight countries.
 
-Writes data/indicator_values.csv in the same column layout as the CAMH tracker
+Writes data/indicator_values_anc.csv in the same column layout as the CAMH tracker
 repository. Re-running refreshes the file and the retrieved_on date.
 """
 import csv
@@ -21,7 +21,7 @@ SOURCE_NAME = (
     "Demographic and Health Surveys (DHS) Program"
 )
 SOURCE_URL = f"https://data.worldbank.org/indicator/{CODE}"
-OUT = Path(__file__).resolve().parent.parent / "data" / "indicator_values.csv"
+OUT = Path(__file__).resolve().parent.parent / "data" / "indicator_values_anc.csv"
 
 with urllib.request.urlopen(URL, timeout=60) as response:
     meta, rows = json.load(response)

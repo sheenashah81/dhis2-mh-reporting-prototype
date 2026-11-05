@@ -1,0 +1,256 @@
+{
+  "dataElements": [
+    {
+      "aggregationLevels": [],
+      "aggregationType": "SUM",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "SP.POP.0014.TO",
+      "domainType": "AGGREGATE",
+      "id": "x3fa43129b5",
+      "legendSets": [],
+      "name": "Population ages 0-14, total",
+      "shortName": "Population 0-14",
+      "translations": [],
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "zeroIsSignificant": false
+    },
+    {
+      "aggregationLevels": [],
+      "aggregationType": "AVERAGE",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "SH.STA.ANVC.ZS",
+      "domainType": "AGGREGATE",
+      "id": "x3cfbe35bd3",
+      "legendSets": [],
+      "name": "Pregnant women receiving prenatal care (%)",
+      "shortName": "Prenatal care (%)",
+      "translations": [],
+      "valueType": "PERCENTAGE",
+      "zeroIsSignificant": false
+    },
+    {
+      "aggregationLevels": [],
+      "aggregationType": "AVERAGE",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "SH.STA.SUIC.P5",
+      "domainType": "AGGREGATE",
+      "id": "xe673b0e9fc",
+      "legendSets": [],
+      "name": "Suicide mortality rate (per 100,000 population)",
+      "shortName": "Suicide rate",
+      "translations": [],
+      "valueType": "NUMBER",
+      "zeroIsSignificant": false
+    }
+  ],
+  "dataSets": [
+    {
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "OPEN_INDICATORS_ANNUAL",
+      "compulsoryDataElementOperands": [],
+      "compulsoryFieldsCompleteOnly": false,
+      "dataElementDecoration": false,
+      "dataInputPeriods": [],
+      "dataSetElements": [
+        {
+          "dataElement": {
+            "id": "x3cfbe35bd3"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "x3fa43129b5"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "xe673b0e9fc"
+          }
+        }
+      ],
+      "expiryDays": 0.0,
+      "fieldCombinationRequired": false,
+      "id": "x71e1ce89b3",
+      "indicators": [],
+      "legendSets": [],
+      "mobile": false,
+      "name": "Open indicators (annual)",
+      "noValueRequiresComment": false,
+      "notifyCompletingUser": false,
+      "openFuturePeriods": 0,
+      "openPeriodsAfterCoEndDate": 0,
+      "organisationUnits": [
+        {
+          "id": "x47bc5f06e2"
+        },
+        {
+          "id": "x3821e26134"
+        },
+        {
+          "id": "x5ea2e6c0a0"
+        },
+        {
+          "id": "x56c35f9c1f"
+        },
+        {
+          "id": "xe52db8a205"
+        },
+        {
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "x4f4179e114"
+        },
+        {
+          "id": "x28bd2d27a8"
+        }
+      ],
+      "periodType": "Yearly",
+      "renderAsTabs": false,
+      "renderHorizontally": false,
+      "shortName": "Open indicators",
+      "skipOffline": false,
+      "timelyDays": 0.0,
+      "translations": [],
+      "validCompleteOnly": false,
+      "version": 1
+    }
+  ],
+  "organisationUnits": [
+    {
+      "attributeValues": [],
+      "code": "BGD",
+      "id": "xe52db8a205",
+      "level": 2,
+      "name": "Bangladesh",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/xe52db8a205",
+      "shortName": "Bangladesh",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "COL",
+      "id": "xb65d7c2213",
+      "level": 2,
+      "name": "Colombia",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/xb65d7c2213",
+      "shortName": "Colombia",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "JOR",
+      "id": "x5ea2e6c0a0",
+      "level": 2,
+      "name": "Jordan",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x5ea2e6c0a0",
+      "shortName": "Jordan",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "KEN",
+      "id": "x3821e26134",
+      "level": 2,
+      "name": "Kenya",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x3821e26134",
+      "shortName": "Kenya",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "NGA",
+      "id": "x56c35f9c1f",
+      "level": 2,
+      "name": "Nigeria",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x56c35f9c1f",
+      "shortName": "Nigeria",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "OID",
+      "id": "x4d314276ba",
+      "level": 1,
+      "name": "Open indicators demonstration",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "path": "/x4d314276ba",
+      "shortName": "Open indicators",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "PHL",
+      "id": "x28bd2d27a8",
+      "level": 2,
+      "name": "Philippines",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x28bd2d27a8",
+      "shortName": "Philippines",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "ZAF",
+      "id": "x4f4179e114",
+      "level": 2,
+      "name": "South Africa",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x4f4179e114",
+      "shortName": "South Africa",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "GBR",
+      "id": "x47bc5f06e2",
+      "level": 2,
+      "name": "United Kingdom",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x47bc5f06e2",
+      "shortName": "United Kingdom",
+      "translations": []
+    }
+  ]
+}
