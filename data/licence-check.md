@@ -8,7 +8,7 @@ Each dataset is checked before any values are stored in this repository.
 |---|---|---|---|
 | Suicide mortality rate, SH.STA.SUIC.P5 | World Bank (original source: WHO Global Health Observatory) | CC BY 4.0, as listed by the World Bank | In use. Already held in the CAMH tracker repository (retrieved 2026-10-26) |
 | Population ages 0-14, SP.POP.0014.TO | World Bank (source: UN Population Division) | CC BY 4.0 | In use. Already held in the CAMH tracker repository |
-| Pregnant women receiving prenatal care (%), SH.STA.ANVC.ZS | World Bank (sources: UNICEF, DHS Program) | CC BY 4.0 | In use. Values to be retrieved next |
+| Pregnant women receiving prenatal care (%), SH.STA.ANVC.ZS | World Bank (sources: UNICEF, DHS Program) | CC BY 4.0 | In use. 65 values for 7 countries retrieved 2026-11-05 (data/indicator_values.csv) |
 
 Every value is taken from the World Bank's published series under its CC BY 4.0 licence, with the original source credited. No data is downloaded from WHO or UNICEF directly, and the WHO and UNICEF names and logos are not used. The suicide mortality series is WHO-sourced but republished by the World Bank under CC BY 4.0; that listing is the licence relied on. Not used: the WHO GHO "at least four visits" indicator and the UNICEF Data Warehouse (details below).
 
