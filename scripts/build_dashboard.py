@@ -66,7 +66,7 @@ def main():
     visuals = [
         visualization(
             "VIZ_SUICIDE_LINE", "Suicide mortality rate per 100,000, 2000-2021", "LINE",
-            "SH.STA.SUIC.P5", range(2000, 2022), ["ou"], ["pe"], ["dx"]),
+            "SH.STA.SUIC.P5", range(2000, 2022), ["ou"], ["pe"], ["dx"], showData=False),
         visualization(
             "VIZ_PRENATAL_TABLE", "Prenatal care coverage (%) by survey year", "PIVOT_TABLE",
             "SH.STA.ANVC.ZS", range(1984, 2022), ["pe"], ["ou"], ["dx"], hideEmptyColumns=True),
