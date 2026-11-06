@@ -15,6 +15,7 @@ A repeatable method for taking real, openly licensed indicators from source to a
 | 9. Analytics | Make values readable by charts, maps and tables | Analytics tables generated; Yearly set as a data output period type | A query for a known value returns it (Kenya 2014: 95.5) |
 | 10. Present | Build visualisations and the dashboard | `scripts/build_dashboard.py` | Dashboard renders on screen; row counts match the data |
 | 11. Hands-on build | Build a chart in the Data Visualizer and save it | Saved visualisation "Prenatal care: Kenya and Nigeria", checked through the API | Values on the chart match the source CSV; layout confirmed by the API (series, category, filter) |
+| 11b. Export | Re-export metadata after any hand-built change so it is not only in the live database | `data/dhis2-metadata.json` via `scripts/verify_dhis2.py` | Export lists every visualisation and dashboard item |
 | 12. Record | Keep the build reproducible and honest | `docs/progress-log.md`, `docs/build-sequence.md`, `evidence/` | Each step has what was built, how it was verified and what is next |
 
 ## Building a chart by hand (phase 11)

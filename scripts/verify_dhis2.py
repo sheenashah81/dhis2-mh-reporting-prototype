@@ -41,7 +41,7 @@ print("in DHIS2:", dict(in_dhis2))
 print("in CSV:  ", dict(expected))
 assert in_dhis2 == expected, "value counts differ"
 
-metadata = get("/api/metadata.json?organisationUnits=true&dataElements=true&dataSets=true&skipSharing=true")
+metadata = get("/api/metadata.json?organisationUnits=true&dataElements=true&dataSets=true&visualizations=true&dashboards=true&skipSharing=true")
 metadata.pop("system", None)
 
 

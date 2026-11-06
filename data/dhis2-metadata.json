@@ -1,4 +1,111 @@
 {
+  "dashboards": [
+    {
+      "allowedFilters": [],
+      "code": "DASH_OPEN_INDICATORS",
+      "dashboardItems": [
+        {
+          "contentCount": 1,
+          "height": 20,
+          "href": "/dashboardItems/ukgjIqYgGtp",
+          "id": "ukgjIqYgGtp",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "xcee9930a89"
+          },
+          "width": 60,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "contentCount": 1,
+          "height": 20,
+          "href": "/dashboardItems/GVzS9veo8nK",
+          "id": "GVzS9veo8nK",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "x53e4127df1"
+          },
+          "width": 30,
+          "x": 0,
+          "y": 20
+        },
+        {
+          "contentCount": 1,
+          "height": 20,
+          "href": "/dashboardItems/ymommboHvwO",
+          "id": "ymommboHvwO",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "xb0d5ec12c2"
+          },
+          "width": 30,
+          "x": 30,
+          "y": 20
+        },
+        {
+          "contentCount": 1,
+          "displayText": "Sources: World Bank series under CC BY 4.0. Prenatal care: pregnant women attended at least once by skilled health personnel (original sources UNICEF State of the World's Children and Childinfo, and the DHS Program). Suicide mortality: crude rate for all ages, from the WHO Global Health Observatory via the World Bank; it is mental health context, not a perinatal measure. Population 0-14: UN Population Division via the World Bank. Prenatal care values are household survey estimates, so they exist only for survey years; the United Kingdom has no survey series and shows no data. Independent portfolio prototype with open country-level data; not affiliated with WHO, UNICEF or the DHIS2 team.",
+          "height": 10,
+          "href": "/dashboardItems/EOzOjxC42Cn",
+          "id": "EOzOjxC42Cn",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "text": "Sources: World Bank series under CC BY 4.0. Prenatal care: pregnant women attended at least once by skilled health personnel (original sources UNICEF State of the World's Children and Childinfo, and the DHS Program). Suicide mortality: crude rate for all ages, from the WHO Global Health Observatory via the World Bank; it is mental health context, not a perinatal measure. Population 0-14: UN Population Division via the World Bank. Prenatal care values are household survey estimates, so they exist only for survey years; the United Kingdom has no survey series and shows no data. Independent portfolio prototype with open country-level data; not affiliated with WHO, UNICEF or the DHIS2 team.",
+          "translations": [],
+          "type": "TEXT",
+          "users": [],
+          "width": 60,
+          "x": 0,
+          "y": 40
+        },
+        {
+          "contentCount": 1,
+          "height": 29,
+          "href": "/dashboardItems/IORJCvVrOFJ",
+          "id": "IORJCvVrOFJ",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "qpBSp1GwQB4"
+          },
+          "width": 20,
+          "x": 0,
+          "y": 50
+        }
+      ],
+      "favorites": [],
+      "id": "x381cc38fa9",
+      "name": "Open indicators: prenatal care and mental health context",
+      "restrictFilters": false,
+      "translations": []
+    }
+  ],
   "dataElements": [
     {
       "aggregationLevels": [],
@@ -67,16 +174,25 @@
         {
           "dataElement": {
             "id": "x3cfbe35bd3"
-          }
-        },
-        {
-          "dataElement": {
-            "id": "x3fa43129b5"
+          },
+          "dataSet": {
+            "id": "x71e1ce89b3"
           }
         },
         {
           "dataElement": {
             "id": "xe673b0e9fc"
+          },
+          "dataSet": {
+            "id": "x71e1ce89b3"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "x3fa43129b5"
+          },
+          "dataSet": {
+            "id": "x71e1ce89b3"
           }
         }
       ],
@@ -251,6 +367,617 @@
       "path": "/x4d314276ba/x47bc5f06e2",
       "shortName": "United Kingdom",
       "translations": []
+    }
+  ],
+  "visualizations": [
+    {
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "code": "VIZ_POP_TABLE",
+      "colSubTotals": false,
+      "colTotals": false,
+      "columnDimensions": [
+        "pe"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "x3fa43129b5"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "dx"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": true,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "xb0d5ec12c2",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "Population ages 0-14, selected years",
+      "noSpaceBetweenColumns": false,
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "x3821e26134"
+        },
+        {
+          "id": "x56c35f9c1f"
+        },
+        {
+          "id": "x4f4179e114"
+        },
+        {
+          "id": "xe52db8a205"
+        },
+        {
+          "id": "x28bd2d27a8"
+        },
+        {
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "x5ea2e6c0a0"
+        },
+        {
+          "id": "x47bc5f06e2"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "2000"
+        },
+        {
+          "id": "2005"
+        },
+        {
+          "id": "2010"
+        },
+        {
+          "id": "2015"
+        },
+        {
+          "id": "2020"
+        },
+        {
+          "id": "2025"
+        }
+      ],
+      "rawPeriods": [],
+      "regression": false,
+      "regressionType": "NONE",
+      "rowDimensions": [
+        "ou"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "topLimit": 0,
+      "translations": [],
+      "type": "PIVOT_TABLE",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
+    {
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "code": "VIZ_PRENATAL_TABLE",
+      "colSubTotals": false,
+      "colTotals": false,
+      "columnDimensions": [
+        "pe"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "x3cfbe35bd3"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "dx"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "hideEmptyColumns": true,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": true,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "xcee9930a89",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "Prenatal care coverage (%) by survey year",
+      "noSpaceBetweenColumns": false,
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "x3821e26134"
+        },
+        {
+          "id": "x56c35f9c1f"
+        },
+        {
+          "id": "x4f4179e114"
+        },
+        {
+          "id": "xe52db8a205"
+        },
+        {
+          "id": "x28bd2d27a8"
+        },
+        {
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "x5ea2e6c0a0"
+        },
+        {
+          "id": "x47bc5f06e2"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "1984"
+        },
+        {
+          "id": "1985"
+        },
+        {
+          "id": "1986"
+        },
+        {
+          "id": "1987"
+        },
+        {
+          "id": "1988"
+        },
+        {
+          "id": "1989"
+        },
+        {
+          "id": "1990"
+        },
+        {
+          "id": "1991"
+        },
+        {
+          "id": "1992"
+        },
+        {
+          "id": "1993"
+        },
+        {
+          "id": "1994"
+        },
+        {
+          "id": "1995"
+        },
+        {
+          "id": "1996"
+        },
+        {
+          "id": "1997"
+        },
+        {
+          "id": "1998"
+        },
+        {
+          "id": "1999"
+        },
+        {
+          "id": "2000"
+        },
+        {
+          "id": "2001"
+        },
+        {
+          "id": "2002"
+        },
+        {
+          "id": "2003"
+        },
+        {
+          "id": "2004"
+        },
+        {
+          "id": "2005"
+        },
+        {
+          "id": "2006"
+        },
+        {
+          "id": "2007"
+        },
+        {
+          "id": "2008"
+        },
+        {
+          "id": "2009"
+        },
+        {
+          "id": "2010"
+        },
+        {
+          "id": "2011"
+        },
+        {
+          "id": "2012"
+        },
+        {
+          "id": "2013"
+        },
+        {
+          "id": "2014"
+        },
+        {
+          "id": "2015"
+        },
+        {
+          "id": "2016"
+        },
+        {
+          "id": "2017"
+        },
+        {
+          "id": "2018"
+        },
+        {
+          "id": "2019"
+        },
+        {
+          "id": "2020"
+        },
+        {
+          "id": "2021"
+        }
+      ],
+      "rawPeriods": [],
+      "regression": false,
+      "regressionType": "NONE",
+      "rowDimensions": [
+        "ou"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "topLimit": 0,
+      "translations": [],
+      "type": "PIVOT_TABLE",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
+    {
+      "aggregationType": "DEFAULT",
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "colSubTotals": false,
+      "colTotals": false,
+      "colorSet": "DEFAULT",
+      "columnDimensions": [
+        "ou"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "x3cfbe35bd3"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "dx"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "fontStyle": {},
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": false,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "qpBSp1GwQB4",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "Prenatal care: Kenya and Nigeria",
+      "noSpaceBetweenColumns": false,
+      "numberType": "VALUE",
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "x3821e26134"
+        },
+        {
+          "id": "x56c35f9c1f"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "2003"
+        },
+        {
+          "id": "2010"
+        },
+        {
+          "id": "2015"
+        }
+      ],
+      "rawPeriods": [
+        "2003",
+        "2010",
+        "2015"
+      ],
+      "regression": false,
+      "regressionType": "NONE",
+      "reportingParams": {
+        "grandParentOrganisationUnit": false,
+        "organisationUnit": false,
+        "parentOrganisationUnit": false,
+        "reportingPeriod": false
+      },
+      "rowDimensions": [
+        "pe"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "seriesKey": {
+        "hidden": false
+      },
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "topLimit": 0,
+      "translations": [],
+      "type": "LINE",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
+    {
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "code": "VIZ_SUICIDE_LINE",
+      "colSubTotals": false,
+      "colTotals": false,
+      "columnDimensions": [
+        "ou"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "xe673b0e9fc"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "dx"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": true,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "x53e4127df1",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "Suicide mortality rate per 100,000, 2000-2021",
+      "noSpaceBetweenColumns": false,
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "x3821e26134"
+        },
+        {
+          "id": "x56c35f9c1f"
+        },
+        {
+          "id": "x4f4179e114"
+        },
+        {
+          "id": "xe52db8a205"
+        },
+        {
+          "id": "x28bd2d27a8"
+        },
+        {
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "x5ea2e6c0a0"
+        },
+        {
+          "id": "x47bc5f06e2"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "2000"
+        },
+        {
+          "id": "2001"
+        },
+        {
+          "id": "2002"
+        },
+        {
+          "id": "2003"
+        },
+        {
+          "id": "2004"
+        },
+        {
+          "id": "2005"
+        },
+        {
+          "id": "2006"
+        },
+        {
+          "id": "2007"
+        },
+        {
+          "id": "2008"
+        },
+        {
+          "id": "2009"
+        },
+        {
+          "id": "2010"
+        },
+        {
+          "id": "2011"
+        },
+        {
+          "id": "2012"
+        },
+        {
+          "id": "2013"
+        },
+        {
+          "id": "2014"
+        },
+        {
+          "id": "2015"
+        },
+        {
+          "id": "2016"
+        },
+        {
+          "id": "2017"
+        },
+        {
+          "id": "2018"
+        },
+        {
+          "id": "2019"
+        },
+        {
+          "id": "2020"
+        },
+        {
+          "id": "2021"
+        }
+      ],
+      "rawPeriods": [],
+      "regression": false,
+      "regressionType": "NONE",
+      "rowDimensions": [
+        "pe"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "showData": false,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "topLimit": 0,
+      "translations": [],
+      "type": "LINE",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
     }
   ]
 }
