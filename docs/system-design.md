@@ -32,7 +32,40 @@ In a real deployment the hierarchy would continue: National, District, Facility.
 - Values loaded by script from CSV through the Web API, not typed by hand, so the load can be repeated on any instance.
 
 ## Clinic reporting form (design only, no values)
-A monthly facility form "Perinatal mental health screening at antenatal care" with example elements: first antenatal visits, women screened for depression, women screening positive, women referred or supported. It also records two validation rules (screened cannot exceed first visits; positive cannot exceed screened) and three user roles (clinic data entry, district reviewer, national viewer). It is documented here and in the admin notes only. No facility is created and no figures are entered.
+A monthly facility form, "Perinatal mental health screening at antenatal care". It is a labelled design: no facility is created and no figures are entered. All names below are illustrative.
+
+### Data elements (illustrative)
+| Code | Data element | Meaning |
+|---|---|---|
+| PMH_VISITS | First antenatal visits | Women attending a first antenatal visit in the month |
+| PMH_SCREENED | Women screened for depression | Women of those visiting who completed a standard screening questionnaire |
+| PMH_POSITIVE | Women screening positive | Women screened whose result was at or above the questionnaire's referral threshold |
+| PMH_REFERRED | Women referred or supported | Women screening positive who were referred or received support |
+
+The form is aggregate (counts only, no individual records), period type Monthly, reported at facility level.
+
+### Validation rules (illustrative)
+Each rule compares two values for the same facility and month. A rule fails when the left side is greater than the right side; the person entering data sees the message and corrects the entry or confirms it before completing the form.
+
+| # | Rule | Left side | Operator | Right side | Message shown |
+|---|---|---|---|---|---|
+| 1 | Screened does not exceed first visits | PMH_SCREENED | <= | PMH_VISITS | "Women screened cannot exceed first antenatal visits." |
+| 2 | Positive does not exceed screened | PMH_POSITIVE | <= | PMH_SCREENED | "Women screening positive cannot exceed women screened." |
+| 3 | Referred does not exceed positive | PMH_REFERRED | <= | PMH_POSITIVE | "Women referred or supported cannot exceed women screening positive." |
+
+Rule 1 assumes screening takes place at the first visit. If a programme screened at later visits, rule 1 would be redefined; the assumption is recorded here so it is a deliberate choice.
+
+### User roles (illustrative)
+| Role | Works at | Can do | Cannot do |
+|---|---|---|---|
+| Clinic data entry | Facility | Enter and edit monthly values for their own facility; run validation; complete the form | See other facilities; change metadata |
+| District reviewer | District | View all facilities in their district; review validation results; approve or return forms | Enter values; change metadata |
+| National viewer | National | View dashboards and aggregated data for the whole country | Enter or edit values; see individual facility forms |
+
+Access follows the hierarchy: each user is assigned organisation units, and sees those and the units below them. Data entry and review are kept separate, so the person who enters a value is not the person who approves it.
+
+### What is built
+Nothing in this section is a reporting system in use. A later step may configure the three roles and three rules in the local DHIS2 instance on a placeholder test unit, to show the configuration works, with the unit and any test entries labelled as illustrative.
 
 ## Dashboard (built 2026-11-05)
 - Map of antenatal care coverage, latest survey year per country (not yet built: needs country boundaries).
