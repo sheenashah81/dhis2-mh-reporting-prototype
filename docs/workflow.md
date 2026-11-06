@@ -14,7 +14,7 @@ A repeatable method for taking real, openly licensed indicators from source to a
 | 8. Verify | Prove the load is complete and correct | `scripts/verify_dhis2.py`, `data/dhis2-metadata.json` | Counts match; metadata exported |
 | 9. Analytics | Make values readable by charts, maps and tables | Analytics tables generated; Yearly set as a data output period type | A query for a known value returns it (Kenya 2014: 95.5) |
 | 10. Present | Build visualisations and the dashboard | `scripts/build_dashboard.py` | Dashboard renders on screen; row counts match the data |
-| 11. Hands-on build | Build a chart in the Data Visualizer and save it | Saved visualisation, checked through the API | Values on the chart match the source CSV |
+| 11. Hands-on build | Build a chart in the Data Visualizer and save it | Saved visualisation "Prenatal care: Kenya and Nigeria", checked through the API | Values on the chart match the source CSV; layout confirmed by the API (series, category, filter) |
 | 12. Record | Keep the build reproducible and honest | `docs/progress-log.md`, `docs/build-sequence.md`, `evidence/` | Each step has what was built, how it was verified and what is next |
 
 ## Building a chart by hand (phase 11)
@@ -25,6 +25,22 @@ A repeatable method for taking real, openly licensed indicators from source to a
 5. **Layout**: put Organisation unit in Columns (series) and Period in Rows. A dimension left in Filter is merged into one combined number.
 6. Choose the chart type, then **File > Save** so it is no longer "Unsaved visualization".
 7. Verify the saved chart through the API against the source values.
+
+## Chart type changes the layout
+Choosing a chart type resets the layout. A line chart uses **Series** (one line each), **Category** (the bottom axis) and **Filter** (merged into one value). For one line per country over time:
+- Series: Organisation unit
+- Category: Period
+- Filter: Data
+
+After switching type, always check where each dimension landed, then click **Update**; the chart on screen is stale until you do. Switching to Line moves Organisation unit back to Filter even if it was in Columns, so redo the layout after the switch. The move options are named for the current type: Columns and Rows in a pivot table, Series and Category in a line chart.
+
+A sign that Organisation unit is still in Filter: a single line whose values are averages of the countries (for example 78.15 = (93.7 + 62.6) / 2 for 2015).
+
+## Rules for every edit in the Data Visualizer
+- Nothing redraws until **Update** is clicked. Click it after every change, and check the chart against the expected values before the next change.
+- Moving Organisation unit to Series moves Data to Filter automatically.
+- A chart follows the order in which periods were selected. Add years one at a time, oldest first, to get a left-to-right timeline; the select-all arrow adds them in the list's own order (newest first).
+- A chart marked **Edited** has unsaved changes. Use **File > Save** to overwrite it; **Save as** creates a copy.
 
 ## Lessons recorded
 - Check which years each series actually has before choosing periods. The prenatal care series comes from household surveys: Kenya and Nigeria share only 2003, 2010 and 2015, so those are the comparison years.
