@@ -41,4 +41,10 @@ Commit after each completed task with a short imperative summary line. Commit tr
 `docs/` design, framework and progress log · `evidence/` screenshots · `data/` exported DHIS2 metadata and illustrative data · `scripts/` API and analysis scripts.
 
 ## Current status
-Started 2026-11-05. DHIS2 demo explored (version 2.43.2.1; Sierra Leone training database, District level with 13 districts). Data approach decided and antenatal care licences checked (see Data approach). Next: confirm the WHO licence, choose the indicators, design the organisation unit hierarchy and data set.
+Started 2026-11-05. Built and verified by 2026-11-06 (full order in `docs/build-sequence.md`): real open indicators with licences recorded (World Bank CC BY 4.0 only); local DHIS2 2.43.2.1 in Docker at http://localhost:8080 (`docs/local-setup.md`); 1 root and 8 country organisation units, 3 data elements, 1 yearly data set, 449 values; analytics tables; dashboard "Open indicators: prenatal care and mental health context" (3 visualisations and a sources text), confirmed rendering on screen; system design in `docs/system-design.md`.
+
+Where we stopped: the author is building a Prenatal care chart for Kenya and Nigeria by hand in the Data Visualizer (hands-on practice): Data chosen; next Period (Yearly: 2014, 2015, 2020), Organisation unit (Kenya, Nigeria), Update, then save it and add it to the dashboard. Check the saved chart through the API afterwards.
+
+Still to do: country boundaries and a map of prenatal care coverage (Natural Earth, public domain); user roles and validation rules for the clinic form design; monitoring and evaluation framework (`docs/me-framework.md`); data exchange script; case study PDF (as case study 02 in the separate portfolio project at ~/Documents/portfolio). Hosting a permanent public link is undecided (needs a paid server).
+
+Practical notes: the demo login is public and the local admin password is the DHIS2 first-start default unless the author changed it. Apps in DHIS2 2.43 are found through "Browse apps" in the nine-dot menu or at /apps/<name>. Never guess at DHIS2 screens: ask the author for a screenshot. Start Docker Desktop before `docker compose start`.
