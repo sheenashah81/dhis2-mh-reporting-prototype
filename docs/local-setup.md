@@ -34,3 +34,6 @@ A new DHIS2 database has no "data output period types" set, so analytics queries
 
 ## Finding apps
 The nine-dot menu in DHIS2 2.43 is a search box that lists only eight "Top apps". Choose **Browse apps** or type the app name. Direct addresses: `/apps/data-visualizer`, `/apps/maintenance`, `/apps/metadata-management`, `/apps/data-administration`, `/apps/maps`, `/apps/dashboard`.
+
+## User organisation units
+A new database's `admin` user has no organisation unit, so an app that starts from "user organisation unit" fails with "Organisation unit or organisation unit level is not valid". `scripts/build_dhis2.py` assigns the root unit to the user (data capture and data view). Seen and fixed 2026-11-06.

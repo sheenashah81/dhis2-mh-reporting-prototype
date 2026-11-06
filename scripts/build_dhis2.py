@@ -118,5 +118,22 @@ def build_analytics():
     raise SystemExit("analytics tables did not finish in time")
 
 
+def assign_user_org_units():
+    """Give the current user the root unit, so the apps' default 'user organisation unit' is valid."""
+    user = call("GET", "/api/me?fields=id")["id"]
+    root = [{"id": uid("OID")}]
+    request = urllib.request.Request(
+        f"{BASE}/api/users/{user}", method="PATCH",
+        data=json.dumps([
+            {"op": "add", "path": "/organisationUnits", "value": root},
+            {"op": "add", "path": "/dataViewOrganisationUnits", "value": root},
+        ]).encode(),
+        headers={"Authorization": "Basic " + AUTH, "Content-Type": "application/json-patch+json"},
+    )
+    urllib.request.urlopen(request, timeout=60).read()
+    print("user organisation units: root assigned")
+
+
 main()
+assign_user_org_units()
 build_analytics()
