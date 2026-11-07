@@ -25,15 +25,20 @@ Licence status for antenatal care (checked 2026-11-05): World Bank SH.STA.ANVC.Z
 ## Stack
 DHIS2 (public demo, later optionally a local Docker instance) · DHIS2 Web API · Python scripts for API access and a data view · Markdown docs.
 
-## Planned deliverables
-1. System design: organisation unit hierarchy, data set, indicators, user roles, validation rules, dashboard (`docs/system-design.md`).
-2. Data exchange demonstration: script reading the DHIS2 API and comparing with open indicator data (`scripts/`).
-3. M&E framework for the tool: adoption, data quality and use indicators, collection methods, review steps for any AI-assisted summary (`docs/me-framework.md`).
-4. Case study write-up and one-page summary.
+## Planned deliverables (revised 2026-11-07)
+1. Requirements and architecture package for adolescent mental health information exchange in Sri Lanka (outline: `docs/requirements-architecture-outline.md`). Centrepiece.
+2. FHIR demonstration with synthetic data (`scripts/`).
+3. Situation analysis of Sri Lanka from public sources.
+4. System design (`docs/system-design.md`) and DHIS2 build with real open indicators.
+5. M&E framework for the tool (`docs/me-framework.md`): adoption, data quality and use indicators, collection methods, review steps for any AI-assisted summary.
+6. Case study write-up and one-page summary.
+
+Workflows: `docs/workflow.md` (DHIS2 indicator build) and `docs/workflow-interoperability.md` (requirements, architecture, demonstration).
 
 ## Working conventions
 - Work in small, reviewable steps: one task at a time, verified before the next.
 - Write all shareable material (README, docs, commit messages, comments) in a confident, professional voice.
+- ALWAYS update the "Current status" section of this file, and `docs/progress-log.md`, as part of every completed task, before committing, so nothing is lost between sessions.
 - Keep `docs/progress-log.md` up to date: what was built, how it was verified, what is next.
 - Identify missing information instead of inventing it.
 
@@ -43,11 +48,13 @@ Commit after each completed task with a short imperative summary line. Commit tr
 ## Structure
 `docs/` design, framework and progress log · `evidence/` screenshots · `data/` exported DHIS2 metadata and illustrative data · `scripts/` API and analysis scripts.
 
-## Current status
-Started 2026-11-05. Built and verified by 2026-11-06 (full order in `docs/build-sequence.md`): real open indicators with licences recorded (World Bank CC BY 4.0 only); local DHIS2 2.43.2.1 in Docker at http://localhost:8080 (`docs/local-setup.md`); 1 root and 8 country organisation units, 3 data elements, 1 yearly data set, 449 values; analytics tables; dashboard "Open indicators: prenatal care and mental health context" (3 visualisations and a sources text), confirmed rendering on screen; system design in `docs/system-design.md`.
+## Current status (updated 2026-11-07)
+Decided 2026-11-07: Sri Lanka, adolescent mental health, interoperability as the centrepiece (see Revised scope). Done: licences read and recorded for the four Sri Lanka indicators; `docs/system-design.md` v0.2 (indicators, adolescent clinic form with `AMH_` elements, 3 validation rules, 3 user roles); `docs/requirements-architecture-outline.md` draft 0.1; both workflows.
 
-Where we stopped: the author is building a Prenatal care chart for Kenya and Nigeria by hand in the Data Visualizer (hands-on practice): Data chosen; next Period (Yearly: 2014, 2015, 2020), Organisation unit (Kenya, Nigeria), Update, then save it and add it to the dashboard. Check the saved chart through the API afterwards.
+Old build, kept as is (decision 2026-11-07): local DHIS2 2.43.2.1 in Docker (`docs/local-setup.md`) still holds 1 root, 8 countries, 3 earlier data elements, 449 values, the earlier dashboard and the hand-built Kenya/Nigeria chart. Not deleted: it proves the scripts and workflow work. The Sri Lanka build is added alongside it, and the old dashboard is labelled as an earlier build when it is next edited. Sierra Leone demo: used only for exploration; nothing was built there.
 
-Still to do: country boundaries and a map of prenatal care coverage (Natural Earth, public domain); user roles and validation rules for the clinic form design; monitoring and evaluation framework (`docs/me-framework.md`); data exchange script; case study PDF (as case study 02 in the separate portfolio project at ~/Documents/portfolio). Hosting a permanent public link is undecided (needs a paid server).
+Next: author reviews the outline; then write sections 1, 3 and 4; then add Sri Lanka and the four indicators to DHIS2 by script; then research sections 2 and 8.
+
+Still to do: Sri Lanka situation analysis; architecture and FHIR sections; FHIR demonstration script; M&E framework; boundaries and map (licence check first); case study PDF (case study 02 in ~/Documents/portfolio). Hosting a permanent public link is undecided.
 
 Practical notes: the demo login is public and the local admin password is the DHIS2 first-start default unless the author changed it. Apps in DHIS2 2.43 are found through "Browse apps" in the nine-dot menu or at /apps/<name>. Never guess at DHIS2 screens: ask the author for a screenshot. Start Docker Desktop before `docker compose start`.
