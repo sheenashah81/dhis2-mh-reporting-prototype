@@ -1,46 +1,40 @@
-# System design (v0.1, 2026-11-05)
+# System design (v0.2, 2026-11-07)
 
-Design for a DHIS2 configuration that holds real open indicators for eight countries and shows how a perinatal mental health clinic reporting form would attach to it. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health.
+Design for an adolescent mental health routine reporting form in Sri Lanka, how it attaches to a DHIS2 configuration holding real open indicators, and how it would exchange data with other systems through FHIR. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health.
 
 ## Purpose
-Demonstrate platform configuration (organisation units, data elements, data sets, indicators, roles, validation, dashboard), data exchange through the DHIS2 Web API, and monitoring and evaluation of a digital intervention. The topic joins two areas: antenatal care and perinatal mental health.
+Show, for one country, how adolescent mental health reporting can be designed so it connects to national systems instead of becoming another isolated application. The design covers platform configuration (organisation units, data elements, data sets, roles, validation, dashboard), requirements and architecture for information exchange (registries, terminology, FHIR), and monitoring and evaluation of the tool. Sri Lanka is the primary case. Companion documents (to be written): requirements and architecture package, situation analysis, M&E framework.
 
-## Final indicator list
-| # | Indicator | Code | Unit | Years | Countries with data | Licence | Role in the system |
-|---|---|---|---|---|---|---|---|
-| 1 | Pregnant women receiving prenatal care (%) | SH.STA.ANVC.ZS | % | survey years, 1984-2021 | 7 of 8 (none for the United Kingdom, which has no survey series) | CC BY 4.0 | The service reached by the clinic form: antenatal care coverage |
-| 2 | Suicide mortality rate (per 100,000) | SH.STA.SUIC.P5 | per 100,000 | 2000-2021 | 8 of 8 | CC BY 4.0 | Mental health context. Crude all-ages rate, not a perinatal or child measure |
-| 3 | Population ages 0-14, total | SP.POP.0014.TO | people | 2000-2025 | 8 of 8 | CC BY 4.0 | Population context |
+## Data position
+- Real: country-level open indicators below, each with a recorded licence (`data/licence-check.md`).
+- Illustrative or synthetic: the clinic form, its values, and any FHIR exchange. No real patient, facility or personal data is used.
+- Gap: no open country series measures adolescent mental health service use or outcomes. The system states this and the clinic form shows how routine reporting would close it.
 
-Availability for indicator 1 was checked against the World Bank API on 2026-11-05 (last updated by the World Bank 2026-10-08). Values are sparse because they come from household surveys, so charts show points, not a continuous line. The statement for the United Kingdom is "no survey data", never zero.
+## Indicator list (Sri Lanka)
+| # | Indicator | Code | Years in Sri Lanka | Licence | Role in the system |
+|---|---|---|---|---|---|
+| 1 | Adolescent fertility rate (births per 1,000 women ages 15-19) | SP.ADO.TFRT | 1960-2024 | CC BY-4.0 | Adolescent health context; long, recent series |
+| 2 | Secondary school enrolment (% gross) | SE.SEC.ENRR | 1970-2023 | CC BY-4.0 | Adolescent access and equity context |
+| 3 | Births attended by skilled health staff (%) | SH.STA.BRTC.ZS | 1987-2016 | CC BY-4.0 | Health service reach |
+| 4 | Pregnant women receiving prenatal care (%) | SH.STA.ANVC.ZS | 1993-2016 | CC BY 4.0 | Health service reach |
 
-No indicator measures perinatal depression, because no open country series exists. The system makes that gap visible and the clinic form design (below) shows how routine reporting would close it.
+Coverage was checked against the World Bank API on 2026-11-07. Survey-based series (3 and 4) are sparse and end in 2016, so charts show points, not continuous lines. Suicide mortality and population 0-14 were considered and dropped: they do not connect closely enough to the adolescent mental health use case.
 
 ## Organisation unit hierarchy
-| Level | Name | Units | Code |
-|---|---|---|---|
-| 1 | Open indicators demonstration | 1 | OID |
-| 2 | Country | 8: Kenya, Nigeria, South Africa, Bangladesh, Philippines, Colombia, Jordan, United Kingdom | ISO 3166 alpha-3 (KEN, NGA, ZAF, BGD, PHL, COL, JOR, GBR) |
+Planned: Sri Lanka at country level, with the extension National, Province, District, Facility recorded as design only. No open facility-level data exists and none will be invented.
 
-Country names and codes follow `countries.csv` in the CAMH tracker repository. No districts or facilities are created, because no open facility-level data exists and none will be invented.
-
-In a real deployment the hierarchy would continue: National, District, Facility. The design records that extension but it is not built.
-
-## Data elements and data set
-- Three aggregate data elements, one per indicator, value types number or percentage, no disaggregation (the suicide series is the total across sexes).
-- One data set, "Open indicators (annual)", period type Yearly, assigned to the eight country units.
-- Values loaded by script from CSV through the Web API, not typed by hand, so the load can be repeated on any instance.
+The DHIS2 instance currently holds the earlier build (1 root, 8 countries, earlier indicators). It will be rebuilt for the Sri Lanka scope from the scripts in `scripts/`; until then the earlier build is not part of the case.
 
 ## Clinic reporting form (design only, no values)
-A monthly facility form, "Perinatal mental health screening at antenatal care". It is a labelled design: no facility is created and no figures are entered. All names below are illustrative.
+A monthly facility form, "Adolescent mental health screening". It is a labelled design: no facility is created and no figures are entered. All names below are illustrative.
 
 ### Data elements (illustrative)
 | Code | Data element | Meaning |
 |---|---|---|
-| PMH_VISITS | First antenatal visits | Women attending a first antenatal visit in the month |
-| PMH_SCREENED | Women screened for depression | Women of those visiting who completed a standard screening questionnaire |
-| PMH_POSITIVE | Women screening positive | Women screened whose result was at or above the questionnaire's referral threshold |
-| PMH_REFERRED | Women referred or supported | Women screening positive who were referred or received support |
+| AMH_VISITS | Adolescent first visits | Adolescents aged 10-19 attending a first visit to the service in the month |
+| AMH_SCREENED | Adolescents screened | Adolescents among those visiting who completed a standard mental health screening questionnaire |
+| AMH_POSITIVE | Adolescents screening positive | Adolescents screened whose result was at or above the questionnaire's referral threshold |
+| AMH_REFERRED | Adolescents referred or supported | Adolescents screening positive who were referred or received support |
 
 The form is aggregate (counts only, no individual records), period type Monthly, reported at facility level.
 
@@ -49,9 +43,9 @@ Each rule compares two values for the same facility and month. A rule fails when
 
 | # | Rule | Left side | Operator | Right side | Message shown |
 |---|---|---|---|---|---|
-| 1 | Screened does not exceed first visits | PMH_SCREENED | <= | PMH_VISITS | "Women screened cannot exceed first antenatal visits." |
-| 2 | Positive does not exceed screened | PMH_POSITIVE | <= | PMH_SCREENED | "Women screening positive cannot exceed women screened." |
-| 3 | Referred does not exceed positive | PMH_REFERRED | <= | PMH_POSITIVE | "Women referred or supported cannot exceed women screening positive." |
+| 1 | Screened does not exceed first visits | AMH_SCREENED | <= | AMH_VISITS | "Adolescents screened cannot exceed adolescent first visits." |
+| 2 | Positive does not exceed screened | AMH_POSITIVE | <= | AMH_SCREENED | "Adolescents screening positive cannot exceed adolescents screened." |
+| 3 | Referred does not exceed positive | AMH_REFERRED | <= | AMH_POSITIVE | "Adolescents referred or supported cannot exceed adolescents screening positive." |
 
 Rule 1 assumes screening takes place at the first visit. If a programme screened at later visits, rule 1 would be redefined; the assumption is recorded here so it is a deliberate choice.
 
@@ -67,11 +61,8 @@ Access follows the hierarchy: each user is assigned organisation units, and sees
 ### What is built
 Nothing in this section is a reporting system in use. A later step may configure the three roles and three rules in the local DHIS2 instance on a placeholder test unit, to show the configuration works, with the unit and any test entries labelled as illustrative.
 
-## Dashboard (built 2026-11-05)
-- Map of antenatal care coverage, latest survey year per country (not yet built: needs country boundaries).
-- Line or point chart of suicide mortality by country.
-- Table of population 0-14.
-- A text box that states sources, licences and that values are survey-based and sparse.
+## Dashboard (earlier build 2026-11-05; to be rebuilt for Sri Lanka)
+Planned content: point or line charts of the four indicators for Sri Lanka, a text box stating sources, licences and that survey values are sparse, and a map of Sri Lanka by district once boundaries are licence-checked. The earlier dashboard (prenatal care, suicide mortality, population 0-14 across eight countries) exists in the local instance and is superseded.
 
 ## Where it is built
 1. Learn the configuration steps in the public DHIS2 demo (version 2.43.2.1). The demo is reset periodically and its own data is generated training data, never presented as real.
