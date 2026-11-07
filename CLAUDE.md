@@ -53,7 +53,7 @@ Decided 2026-11-07: Sri Lanka, adolescent mental health, interoperability as the
 
 Old build, kept as is (decision 2026-11-07): local DHIS2 2.43.2.1 in Docker (`docs/local-setup.md`) still holds 1 root, 8 countries, 3 earlier data elements, 449 values, the earlier dashboard and the hand-built Kenya/Nigeria chart. Not deleted: it proves the scripts and workflow work. The Sri Lanka build is added alongside it, and the old dashboard is labelled as an earlier build when it is next edited. Sierra Leone demo: used only for exploration; nothing was built there.
 
-Next: author reviews the outline; then write sections 1, 3 and 4; then add Sri Lanka and the four indicators to DHIS2 by script; then research sections 2 and 8.
+Sections 1, 3 and 4 of the package are drafted in `docs/requirements-architecture-package.md` (12 functional requirements). Next: author reviews them; then add Sri Lanka and the four indicators to DHIS2 by script; then research sections 2 and 8, then write sections 5 to 7.
 
 Still to do: Sri Lanka situation analysis; architecture and FHIR sections; FHIR demonstration script; M&E framework; boundaries and map (licence check first); case study PDF (case study 02 in ~/Documents/portfolio). Hosting a permanent public link is undecided.
 

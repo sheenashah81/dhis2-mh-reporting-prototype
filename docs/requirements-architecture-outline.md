@@ -4,10 +4,10 @@ Outline for the centrepiece document: requirements and architecture for adolesce
 
 | # | Section | What it says | Sources / inputs | Status |
 |---|---|---|---|---|
-| 1 | Purpose, scope and status | The use case, what the package covers, and what it does not claim (no deployment, no endorsement) | `CLAUDE.md` ground rules | Ready to write |
+| 1 | Purpose, scope and status | The use case, what the package covers, and what it does not claim (no deployment, no endorsement) | `CLAUDE.md` ground rules | Drafted in `docs/requirements-architecture-package.md` |
 | 2 | Country context | Health system structure, current digital health systems, governance and foundational gaps, adolescent mental health service context | Public Sri Lanka sources, Global Digital Health Monitor (licence to check) | To research |
-| 3 | Use case and actors | Adolescent attends a facility, is screened, referred; data reported monthly; actors: clinic staff, district reviewer, national viewer | `docs/system-design.md` clinic form | Draft exists |
-| 4 | Functional requirements | Numbered, prioritised, testable statements (record screening result, validate counts, route referral, report aggregates) | Section 3 | To write |
+| 3 | Use case and actors | Adolescent attends a facility, is screened, referred; data reported monthly; actors: clinic staff, district reviewer, national viewer | `docs/system-design.md` clinic form | Drafted in the package |
+| 4 | Functional requirements | Numbered, prioritised, testable statements (record screening result, validate counts, route referral, report aggregates) | Section 3 | Drafted in the package (12 requirements) |
 | 5 | Interoperability requirements | Identity of clients, facilities and health workers; shared terminology; exchange standards; consent and privacy for adolescents | OpenHIE and HIE reference architecture; national policy (to research) | To write |
 | 6 | Reference architecture | Components and flows: point-of-care application, interoperability layer, client, facility and health worker registries, terminology service, DHIS2 as aggregate reporting. One diagram, one table of component responsibilities | Section 5 | To write |
 | 7 | Standards and FHIR profiling | FHIR resources used (Patient, Organization/Location, Practitioner, QuestionnaireResponse, Observation, MeasureReport), what is profiled and why, terminology choices and their licence implications | HL7 FHIR specification; terminology licences (to check) | To write |
