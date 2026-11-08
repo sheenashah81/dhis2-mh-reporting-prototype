@@ -3,7 +3,11 @@
 Source register for section 2 of the requirements and architecture package. Status "found" means located through a web search and summarised from the search result only; it is not yet a cited fact. A source becomes citable when its primary document has been read and the passage noted.
 
 ## Claim under test
-"No open data measures adolescent mental health service use or outcomes in Sri Lanka." Status: NOT verified. The 2026-11-07 search found survey prevalence data (below) but no routine service-use data. The claim cannot be stated as fact until the searches in "Still to search" are done. The wording to aim for, if supported: "No open routine service-use data on adolescent mental health was found in the sources searched (list, dates). Survey prevalence estimates exist but describe the population, not service use."
+Original wording: "No open data measures adolescent mental health service use or outcomes in Sri Lanka." Status: NOT supported as written, after the 2026-11-08 searches.
+- Survey prevalence data exists (source 1, source 9 microdata record).
+- Service-use statistics are likely published, at least for the National Institute of Mental Health (NIMH), in annual reports on Issuu (source 10). Whether they cover adolescents is unknown until opened.
+- No machine-readable, routine, adolescent-specific service-use series was found, but only a limited set of searches was run.
+Wording to use unless later reading changes it: "In the sources searched (listed, with dates), no open, machine-readable routine series on adolescent mental health service use was found. Survey prevalence estimates exist, and some service statistics appear in published institutional reports." The claim must name the searches and the date and must not say "none exists".
 
 ## Sources found
 | # | Source | What it appears to show | Status | Licence / use |
@@ -15,6 +19,11 @@ Source register for section 2 of the requirements and architecture package. Stat
 | 4 | ICTA, Health Information and Quality Improvement Project, https://www.icta.lk/projects/digital-government/health-information-and-quality-improvement-project | Project (from 2022) covering an architecture blueprint and interoperability plan, healthcare facility registry, healthcare professional registry, Digital Health Atlas, thin slice of the national electronic health record | Found, not yet read | Cite only |
 | 5 | Health Data Collaborative poster, Sri Lanka HIS status and priorities, 2023, https://www.healthdatacollaborative.org/fileadmin/uploads/hdc/Documents/2023/Documents/Sri_Lanka_-_Marketplace_Poster_HIS_Status_and_Priorities.pdf | Priorities for 2024-25: integrated digital health platform, national electronic health record, information exchange across curative, public health and private sectors | Found, not yet read | Cite only |
 | 6 | DHIS2 community post on child health tracking, https://community.dhis2.org/t/individual-child-health-tracking-with-dhis2/72612 | States routine child health information in Sri Lanka is mainly captured in aggregate formats; mentions the DHIS2-based eRHMIS (maternal, child, adolescent and youth health, since 2017) | Found, not yet read | Forum post: indicative only, confirm with a primary source |
+| 7 | Development of adolescent mental health services in Sri Lanka (Cambridge, BJPsych International, 2022), https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/4634B545006E24D403EC6AFC54F663A9/S2056474022000320a.pdf/development-of-adolescent-mental-health-services-in-sri-lanka.pdf | Per search summary: the 2005 national mental health policy gave little attention to adolescents; first adolescent inpatient unit at NIMH around 2016 (other sources say 2015); revised policy 2020-2030 identifies adolescent needs. Sources disagree on dates | Found, not read | Journal licence: cite only |
+| 8 | WHO Mental Health Atlas 2020, https://www.who.int/publications-detail-redirect/9789240036703 | A Sri Lanka country profile exists; contents (including information systems) not yet seen. 2017 edition profile also exists | Found, not read | WHO terms: read before any use (see licence-check.md for the WHO position) |
+| 9 | WHO NCD Microdata Repository, Sri Lanka GSHS 2016 record (Epidemiology Unit, Colombo), https://extranet.who.int/ncdsmicrodata/index.php/catalog/648 | Microdata, questionnaires, codebook and fact sheet listed; "Get Microdata" option; access conditions not seen | Found, terms not read | Do not use any values until terms are read and recorded |
+| 10 | NIMH Angoda annual reports 2016-2022, https://issuu.com/nimh.angoda | Institutional annual reports; tables of contents mention service-unit data. Contents not seen | Found, not read | Issuu-hosted: check terms; cite only |
+| 11 | Revised national mental health policy 2020-2030 | Mentioned in source 7 as identifying adolescent needs; primary document not found | Not found | n/a |
 
 ## Confirmed from NDHGS v2 (primary source, read 2026-11-08)
 "Shall" is mandatory in the document and "should" or "recommended" is not (Introduction). Section numbers are the document's own.
@@ -34,6 +43,6 @@ Sri Lanka appears to already have a national digital health blueprint, a FHIR-ba
 ## Still to search or read
 1. Fetch and read the NDHGS v2 (source 2b) and look for the Blueprint itself: registries, terminology, identity, interoperability layer, governance. Registries, the Personal Health Number and the national electronic health record currently rest only on a search summary of source 3 and must be confirmed from a primary document.
 2. Read the OHIE entry (3) and ICTA page (4) for current status and dates.
-3. Mental health: Ministry of Health and National Institute of Mental Health Sri Lanka publications; any National Mental Health Policy; WHO Mental Health Atlas country profile for Sri Lanka; whether adolescent mental health is in the eRHMIS or any routine report.
-4. Open datasets: WHO GSHS data availability and terms for Sri Lanka; any other survey (for example a national youth survey).
+3. Mental health (searched 2026-11-08, summaries only): open the NIMH annual reports (10) and look for adolescent service data; find the primary 2005 and 2020-2030 mental health policy documents (7, 11); open the Mental Health Atlas 2020 Sri Lanka profile (8); check whether adolescent mental health is in the eRHMIS or any routine report.
+4. Open datasets: read the access terms on the WHO microdata record (9); any other survey (for example a national youth survey).
 5. Global Digital Health Monitor entry for Sri Lanka and its licence.

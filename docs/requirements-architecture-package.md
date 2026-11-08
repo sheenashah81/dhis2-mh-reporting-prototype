@@ -11,7 +11,7 @@ Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO,
 **Status and limits.**
 - This is a design. No system described here is deployed, and no national rollout or real health information exchange is claimed.
 - Country-level indicators in the DHIS2 build are real, open and licence-checked (`data/licence-check.md`). The clinic form, its values and any exchange demonstration are illustrative or synthetic. No real patient, personal or facility data is used.
-- Whether open data exists on adolescent mental health service use in Sri Lanka is being verified (`docs/research-sri-lanka.md`). Early search found survey prevalence estimates but no routine service-use data. The package will state the finding with its sources and search dates, and will not fill any gap with invented figures.
+- Whether open data exists on adolescent mental health service use in Sri Lanka is being verified (`docs/research-sri-lanka.md`). Early search found survey prevalence estimates and institutional report statistics, but no open machine-readable routine series. The package will state the finding with its sources and search dates, and will not fill any gap with invented figures.
 - Statements about Sri Lanka's current systems are made only where a public source is cited (section 2, not yet written).
 
 ## 3. Use case and actors
