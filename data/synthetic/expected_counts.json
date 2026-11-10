@@ -1,0 +1,59 @@
+{
+ "note": "SYNTHETIC. Counts the generated data was built to give, keyed facility|yyyymm.",
+ "counts": {
+  "TESTFAC-A|202510": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 9,
+   "AMH_POSITIVE": 5,
+   "AMH_REFERRED": 4
+  },
+  "TESTFAC-A|202511": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 7,
+   "AMH_POSITIVE": 1,
+   "AMH_REFERRED": 1
+  },
+  "TESTFAC-A|202512": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 10,
+   "AMH_POSITIVE": 4,
+   "AMH_REFERRED": 4
+  },
+  "TESTFAC-B|202510": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 7,
+   "AMH_POSITIVE": 1,
+   "AMH_REFERRED": 0
+  },
+  "TESTFAC-B|202511": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 5,
+   "AMH_POSITIVE": 3,
+   "AMH_REFERRED": 1
+  },
+  "TESTFAC-B|202512": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 9,
+   "AMH_POSITIVE": 4,
+   "AMH_REFERRED": 3
+  },
+  "TESTFAC-C|202510": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 8,
+   "AMH_POSITIVE": 1,
+   "AMH_REFERRED": 0
+  },
+  "TESTFAC-C|202511": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 6,
+   "AMH_POSITIVE": 3,
+   "AMH_REFERRED": 2
+  },
+  "TESTFAC-C|202512": {
+   "AMH_VISITS": 10,
+   "AMH_SCREENED": 8,
+   "AMH_POSITIVE": 3,
+   "AMH_REFERRED": 1
+  }
+ }
+}
