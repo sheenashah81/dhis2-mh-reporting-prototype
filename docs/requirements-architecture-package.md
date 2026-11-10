@@ -1,6 +1,6 @@
 # Requirements and architecture package: adolescent mental health information exchange, Sri Lanka
 
-Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 5 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
+Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 6 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
 
 ## 1. Purpose, scope and status
 
@@ -84,6 +84,52 @@ Priority: M = must, S = should. Each requirement traces to a use case step.
 | FR-12 | Data entered for an adolescent shall not leave the facility as an individual record in this use case; only aggregate counts are reported | 4 | M |
 
 FR-12 keeps the reporting use case free of individual-level data. Individual-level exchange (referral between services) is a separate use case, addressed in the interoperability requirements in section 5.
+
+## 5. Interoperability requirements
+
+Each requirement states its basis. "NDHGS" is the Ministry of Health's National Digital Health Guidelines and Standards, version 2 (2023), cited by clause. Status: **Specified** (the national standard states it), **Partly** (the standard covers part of it), **Gap** (the sources read are silent), **Design** (the author's proposal, not drawn from the standard). In the standard, "shall" is mandatory and "should" or "recommended" is not.
+
+### Identity
+| ID | Requirement | Basis | Status |
+|---|---|---|---|
+| IR-01 | An adolescent whose individual record is exchanged shall be identified by a Personal Health Number | NDHGS 7.1.1, 3.2.2 | Specified |
+| IR-02 | The adolescent shall be positively identified through the national Master Patient Index before data is sent to the national electronic health record | NDHGS 7.2.3, 3.3.4 | Specified |
+| IR-03 | The process for adolescents who do not hold a national identity document shall be defined, because the standard allows only people positively identified through the national identification system to be sent to the national record | NDHGS 3.3.4 | Gap |
+| IR-04 | Every report and record shall carry the reporting facility's Health Institution Number, and the DHIS2 organisation unit for a facility shall carry that number as its code | NDHGS 3.2.3, 7.3.2 | Specified (HIN); Design (organisation unit mapping) |
+| IR-05 | The clinician shall be identified by an individual provider identifier from the health worker registry | NDHGS 7.4, Table 5 | Specified |
+
+### Exchange and terminology
+| ID | Requirement | Basis | Status |
+|---|---|---|---|
+| IR-06 | Individual-level exchange shall use HL7 FHIR Release 4 and comply with the national FHIR profile | NDHGS 7.5.1, 3.3.2 | Partly: the standard says FHIR R4 "should" be used; the content of the national profile was not found |
+| IR-07 | Aggregate exchange to the reporting system should use the IHE Aggregated Data Exchange standard | NDHGS 7.5.2 | Specified (recommended). Whether DHIS2 accepts it on the instance used here is to be tested |
+| IR-08 | A screening result shall be sent to the national record as a health risk assessment with type, outcome and date | NDHGS 7.7.1, Table 6 | Specified for the data fields; the assessment types and outcome codes for adolescent mental health screening are a Gap |
+| IR-09 | A referral shall be recorded as a follow-up care plan with identifier, category and description | NDHGS Table 6 | Specified for the data fields; referral categories are a Gap |
+| IR-10 | Coded terms shall come from national standard vocabularies: ICD-10 for inpatient diagnoses (mandatory), ICPC-2 for outpatient reasons for encounter, SNOMED CT where used (recommended) | NDHGS 7.6 | Specified. Licence terms for each vocabulary must be checked before use; none is used in the demonstration |
+| IR-11 | The screening instrument and its referral threshold shall be named and coded consistently across facilities | None found | Gap |
+| IR-12 | A defined interoperability layer shall route exchanges, authenticate systems and log them | None found in the sources read | Gap |
+
+### Consent, privacy and security
+| ID | Requirement | Basis | Status |
+|---|---|---|---|
+| IR-13 | Personally identifiable data shall be used only for the purpose it was collected for, and disclosed otherwise only with written informed consent unless the law requires it | NDHGS 6.2.2, 6.2.3 | Specified |
+| IR-14 | The rules for consent by or on behalf of adolescents (including the role of a parent or guardian) shall be defined | The standard defines a data subject to include a parent or guardian but gives no adolescent consent rule | Gap |
+| IR-15 | Access shall be role-based, limited to need to know, with roles defined and documented | NDHGS 6.2.4, 6.2.5 | Specified |
+| IR-16 | Every creation, reading, update and deletion of data shall be recorded in an event log | NDHGS 6.3.3 | Specified |
+| IR-17 | Personal and health data shall be stored and backed up on servers within Sri Lanka's legal jurisdiction; central databases and middleware shall be hosted on government infrastructure unless the Ministry agrees otherwise | NDHGS 6.2.10, 2.1.9 | Specified |
+| IR-18 | Individual adolescent mental health records shall not be sent to the aggregate reporting system; only counts shall | FR-12 | Design |
+
+### Governance and assurance
+| ID | Requirement | Basis | Status |
+|---|---|---|---|
+| IR-19 | A system that writes to the national record shall be approved by the Ministry of Health and listed in the Digital Health Software List | NDHGS 3.3.3, 3.1.1 | Specified |
+| IR-20 | A security audit shall precede piloting, and a pilot shall be evaluated independently of any third party involved | NDHGS 3.1.10, 3.1.8 | Specified |
+| IR-21 | Monthly counts derived from individual records shall equal the counts reported in the aggregate system for the same facility and month, and any difference shall be reported | None | Design |
+
+### Gaps to carry forward
+The sources read are silent on six points, listed here so the architecture and the M&E framework address them instead of assuming answers: identification of adolescents without an identity document (IR-03); the national FHIR profile content (IR-06); screening and referral codes (IR-08, IR-09, IR-11); the interoperability layer (IR-12); adolescent consent (IR-14); and whether aggregate systems such as DHIS2 are formally linked to the national record.
+
+**Demonstration scope.** The demonstration on a laptop does not satisfy IR-17 or IR-19 and does not claim to; it uses synthetic data only, and it shows IR-01, IR-04, IR-06 to IR-09, IR-16, IR-18 and IR-21 working in a small form.
 
 ## Open questions for later sections
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
