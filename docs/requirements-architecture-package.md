@@ -1,6 +1,6 @@
 # Requirements and architecture package: adolescent mental health information exchange, Sri Lanka
 
-Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 6 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
+Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 7 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
 
 ## 1. Purpose, scope and status
 
@@ -130,6 +130,70 @@ Each requirement states its basis. "NDHGS" is the Ministry of Health's National 
 The sources read are silent on six points, listed here so the architecture and the M&E framework address them instead of assuming answers: identification of adolescents without an identity document (IR-03); the national FHIR profile content (IR-06); screening and referral codes (IR-08, IR-09, IR-11); the interoperability layer (IR-12); adolescent consent (IR-14); and whether aggregate systems such as DHIS2 are formally linked to the national record.
 
 **Demonstration scope.** The demonstration on a laptop does not satisfy IR-17 or IR-19 and does not claim to; it uses synthetic data only, and it shows IR-01, IR-04, IR-06 to IR-09, IR-16, IR-18 and IR-21 working in a small form.
+
+## 6. Reference architecture
+
+A design for how adolescent mental health screening and reporting connects to the national components named in the standards. It is not a description of systems running in Sri Lanka. Component names follow the national standards (NDHGS v2); the OpenHIE role in brackets is the author's mapping.
+
+### Diagram
+```mermaid
+flowchart LR
+  subgraph FAC["Facility"]
+    POC["Point-of-care application"]
+  end
+  subgraph NAT["National services (Ministry of Health hosting)"]
+    IL["Interoperability layer<br/>(gap: not described in sources)"]
+    MPI["Master Patient Index<br/>(client registry)"]
+    FR["Healthcare Facility Registry<br/>(facility registry)"]
+    PR["Healthcare Provider Registry<br/>(health worker registry)"]
+    TS["Terminology<br/>(gap: service not described)"]
+    NEHR["National Electronic Health Record<br/>(shared health record)"]
+  end
+  DH["DHIS2<br/>(aggregate reporting)"]
+
+  POC -- "A1 resolve PHN" --> IL
+  IL --> MPI
+  POC -- "A2 check HIN and provider ID" --> IL
+  IL --> FR
+  IL --> PR
+  POC -- "A3 FHIR: Patient, Encounter,<br/>risk assessment, care plan" --> IL
+  IL --> NEHR
+  IL -. "codes" .-> TS
+  NEHR -- "B1 monthly counts per facility" --> DH
+  POC -. "B0 manual entry where no<br/>point-of-care application exists" .-> DH
+```
+Solid arrows are the main flows; dotted arrows are supporting or alternative routes. The diagram renders as a picture on GitHub; in a plain text editor it shows as code.
+
+### The two flows
+| Step | Flow | What happens | Requirements |
+|---|---|---|---|
+| A1 | Individual | The application resolves the adolescent's PHN through the Master Patient Index | IR-01, IR-02, IR-03 |
+| A2 | Individual | The facility's HIN and the clinician's identifier are checked against the registries | IR-04, IR-05 |
+| A3 | Individual | The screening result and any referral are sent to the national record as FHIR resources, using the minimal dataset fields | IR-06, IR-08, IR-09, IR-16 |
+| B1 | Aggregate | Monthly counts per facility are derived from the individual records and sent to DHIS2, as ADX if supported, otherwise through the DHIS2 web interface | IR-07, IR-18, IR-21 |
+| B0 | Aggregate | Where a facility has no point-of-care application, staff enter the four counts directly in DHIS2 (the original reporting form) | FR-01 to FR-04 |
+
+### Component responsibilities
+| Component | Responsibility in this use case | Basis | In the demonstration |
+|---|---|---|---|
+| Point-of-care application | Captures screening and referral; sends individual records; for facilities without it, DHIS2 data entry (B0) is the route | NDHGS 3.2 | A script that generates synthetic records |
+| Interoperability layer | Routes requests, authenticates systems, logs exchanges, applies consent rules | Gap | The pipeline script stands in; not a real layer |
+| Master Patient Index | Resolves and confirms PHN | NDHGS 7.1, 7.2 | A simplified patient lookup on the FHIR server |
+| Healthcare Facility Registry | Source of the HIN and facility attributes | NDHGS 7.3 | Synthetic facilities with illustrative HIN-style codes |
+| Healthcare Provider Registry | Source of the provider identifier | NDHGS 7.4 | Synthetic providers |
+| Terminology | Supplies codes for result and referral | NDHGS 7.6 (service itself a Gap) | A small local code list marked illustrative |
+| National Electronic Health Record | Holds individual encounter data under the national FHIR profile | NDHGS 3.3 | A local FHIR server standing in |
+| DHIS2 | Holds monthly counts, applies the three validation rules, serves dashboards and review | Project design | The local DHIS2 instance |
+
+### Design choices
+1. **Aggregate only to DHIS2.** Individual adolescent mental health records never reach the reporting system (IR-18). This limits exposure of sensitive data and keeps DHIS2 doing what it does best.
+2. **The HIN is the shared key.** Using each facility's HIN as the DHIS2 organisation unit code lets counts from any source line up with the national facility registry (IR-04).
+3. **Two routes into DHIS2, one set of checks.** Manual entry and derived counts both pass through the same three validation rules, and derived counts are reconciled against any manually entered ones (IR-21).
+4. **Gaps are named as functions.** Because the sources do not describe an interoperability layer or terminology service, the package specifies what they must do (routing, authentication, logging, consent enforcement, code lookup) without prescribing a product.
+5. **Foundations before applications.** The identity, registry and exchange components come first in any sequence; point-of-care applications connect to them afterwards. Section 10 develops the sequencing.
+
+### Trust and hosting boundary
+Everything inside "National services" is expected to run on government-controlled infrastructure within Sri Lanka (IR-17). The demonstration runs on a laptop and does not meet this; it shows interfaces and data shapes only.
 
 ## Open questions for later sections
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
