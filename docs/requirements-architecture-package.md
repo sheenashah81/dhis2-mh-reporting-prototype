@@ -198,7 +198,7 @@ The mapping of screening to Observation, and of the follow-up plan to CarePlan, 
 - **MeasureReport:** period is one calendar month; reporter is a facility identified by HIN; four groups, one for each count (`AMH_VISITS`, `AMH_SCREENED`, `AMH_POSITIVE`, `AMH_REFERRED`).
 - **Every resource** carries a tag marking it synthetic.
 
-The profile is written as FHIR StructureDefinition files in the repository and checked with the official HL7 FHIR validator in the automated tests. The tooling needed to run it is to be confirmed when the build starts.
+**Status: design.** The profile is not yet written as FHIR StructureDefinition files and the official HL7 FHIR validator is not run. Today the constraints above are enforced by the offline tests on the generated data (section 9); a formal profile and validator run are the next step for a fuller build.
 
 ### Identifiers and codes
 - **Identifiers.** The demonstration uses synthetic PHN-style and HIN-style values that deliberately do not follow the real formats, so they cannot be mistaken for real people or facilities, under namespace URIs that are labelled illustrative.
@@ -206,6 +206,8 @@ The profile is written as FHIR StructureDefinition files in the repository and c
 - **Clinical vocabularies.** ICD-10, ICPC-2 and SNOMED CT are named in the national standard (IR-10). Their licence terms have not been checked, so none is used in the demonstration. A real design would check each before use, in particular SNOMED CT, which has its own licensing arrangements.
 
 ### From the MeasureReport to DHIS2
+**Status: design.** The demonstration does not create a MeasureReport. It derives the four counts directly from the stored resources and imports them into DHIS2 as data values; the table shows how a MeasureReport would map to the same import.
+
 | FHIR element | DHIS2 element |
 |---|---|
 | MeasureReport.reporter (facility, HIN) | Organisation unit, matched by code |
@@ -216,14 +218,15 @@ The profile is written as FHIR StructureDefinition files in the repository and c
 The counts are sent through the DHIS2 web interface for data values, matching organisation units and data elements by code. ADX is the standard the national document recommends for aggregate exchange (IR-07); whether the local DHIS2 instance accepts it is to be tested, and if it does not, the package will say so and use the data values route.
 
 ### What the demonstration proves, and what it does not
-**Checks the automated tests make, using synthetic data only:**
-1. Every generated resource is valid against the illustrative profile.
-2. Identifiers and facility codes are present and well formed.
-3. The counts derived from the individual records equal the counts expected from the generated data (IR-21).
-4. The three validation rules hold on the derived counts (FR-03).
-5. No individual record is sent to DHIS2 (IR-18).
-6. Every resource is tagged synthetic.
-7. In a local run: the counts imported into DHIS2 equal the counts in the report.
+**Checks the automated tests make, using synthetic data only** (16 tests; detail in section 9):
+1. The generator gives identical output on every run, and every resource is tagged synthetic.
+2. Identifiers cannot be mistaken for real ones, and every adolescent is aged 10 to 19 at the visit.
+3. All references between resources resolve, and a referral exists only after a positive screening.
+4. The counts the data was built to give equal an independent count of the records, and the three validation rules hold (FR-03).
+5. After loading into the FHIR server, the counts derived from the stored records equal the expected counts (IR-21), and the loader refuses any server other than the local one.
+6. The counts imported into DHIS2 equal the derived counts, the rules show no violations on clean data, and two planted errors are caught.
+
+Only aggregate counts are sent to DHIS2 by construction (the import script reads only the derived counts file; IR-18). That is a design property of the script, not a separate test.
 
 **What it does not prove.** Conformance to the national FHIR profile; a working interoperability layer, registry or national record (stand-ins only); consent handling for adolescents (IR-14); hosting or approval requirements (IR-17, IR-19); behaviour at national scale; or the performance of DHIS2 as a receiver of ADX. Any public FHIR test server shows data to everyone and may be reset, so only synthetic records are ever sent to it.
 
@@ -253,6 +256,40 @@ One inconsistency is recorded rather than resolved: an earlier WHO brief (Februa
 
 ### Not checked
 Whether WHO or the Ministry has indicator guidance specific to adolescent mental health service reporting; the content of the current mhGAP Intervention Guide edition beyond the listings above; and whether Sri Lanka's Ministry has adapted mhGAP nationally. These are added to the open questions.
+
+## 9. Demonstration
+
+A working demonstration of the aggregate flow (B1 in section 6) on synthetic data. It is a small, reproducible pipeline that anyone with Docker and Python 3.9 or later can run; the repository's README gives the commands.
+
+### What runs
+```
+generate synthetic records -> load into a local FHIR R4 server -> derive monthly counts per clinic
+   -> compare with the expected counts -> import into DHIS2 by code -> run validation rules
+```
+| Step | Script | What it does |
+|---|---|---|
+| 1 | `scripts/generate_synthetic_fhir.py` | Builds 90 synthetic adolescents and 271 FHIR resources for three synthetic clinics over three months (Oct to Dec 2025), from a fixed seed, so the output is identical every run. Each resource is tagged synthetic; identifiers do not follow the real national formats. |
+| 2 | `scripts/load_fhir.py` | Loads the bundle into a local HAPI FHIR server (version 7.4.0, FHIR R4) and verifies it. Refuses any server other than the local computer. |
+| 3 | `scripts/derive_counts.py` | Counts first visits, screenings, positive results and referrals per clinic and month from the stored resources, and compares them with the counts the data was built to give. |
+| 4 | `scripts/import_counts_dhis2.py` | Sends the 36 counts (3 clinics, 3 months, 4 data elements) to a local DHIS2 2.43.2.1, matching clinics and data elements by code, and reads them back. |
+| 5 | `scripts/run_dhis2_validation.py` | Runs the three validation rules: screened <= visits, positive <= screened, referred <= positive. |
+
+The DHIS2 side holds a monthly data set, three validation rules, two charts, a table and a dashboard of the synthetic counts, each labelled synthetic. The metadata is exported to `data/dhis2-metadata.json`, and `scripts/rebuild_dhis2_from_export.py` rebuilds it on an empty DHIS2. That rebuild was run on a throwaway instance on 2026-11-10: 34 objects imported with none rejected, and all 16 tests passed.
+
+### How it is checked
+- **16 automated tests:** 9 offline (the generated data), 3 on the FHIR side, 4 across FHIR and DHIS2. A planted-error test sets two deliberately wrong values in DHIS2, checks that exactly the two matching rules fire, then restores the correct values.
+- **On every push to GitHub:** the offline tests run on Python 3.9 and 3.12, and a job starts a FHIR server in a container and runs the FHIR-side tests. The tests that need DHIS2 are skipped there, with the reason shown, and are run locally.
+
+### What it shows
+That individual-level records in a standard format can be turned into the same aggregate figures a district reviewer sees in DHIS2, with the count logic written down and tested, and with errors caught by rules.
+
+### What it does not show
+- Conformance to the national FHIR profile (its content was not found), or to any WHO SMART Guideline or implementation guide (section 8).
+- A formal FHIR profile checked by the HL7 validator, or a MeasureReport exchange (section 7: design).
+- ADX exchange. Counts go in through the DHIS2 data value interface; whether ADX is accepted was not tested.
+- An interoperability layer, registries, a national health record or a point-of-care application. The FHIR server stands in for all of them.
+- Consent handling for adolescents, in-country hosting or Ministry approval, or behaviour at national scale.
+- Anything about real clinics, adolescents or services. All records are synthetic; the only real data in the repository is four World Bank country indicators from an earlier part of the build.
 
 ## Open questions for later sections
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
