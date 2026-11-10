@@ -1,5 +1,7 @@
 # Adolescent mental health information exchange in Sri Lanka: requirements, architecture and a working demonstration
 
+![tests](https://github.com/sheenashah81/dhis2-mh-reporting-prototype/actions/workflows/tests.yml/badge.svg)
+
 An independent portfolio prototype. It works through one realistic problem: how routine adolescent mental health reporting could be designed so that it connects to national digital health systems instead of becoming another isolated application. It has a written requirements and architecture package, and a small working demonstration that moves **synthetic** records through FHIR into DHIS2 and checks them with automated tests.
 
 Not affiliated with, or endorsed by, WHO, UNICEF, the DHIS2 team or any ministry of health. Nothing here is a deployed system, a national rollout or a real health information exchange.
@@ -61,6 +63,8 @@ python3 scripts/import_counts_dhis2.py
 python3 scripts/run_dhis2_validation.py
 ```
 *Not yet verified:* rebuilding the Sri Lanka build on a fresh DHIS2 instance from the exported metadata. That is the next verification step.
+
+**Automated testing on GitHub.** Every push runs [`.github/workflows/tests.yml`](.github/workflows/tests.yml) on GitHub's own machines: the nine offline tests on Python 3.9 and 3.12, and a job that starts a FHIR server in a container, loads the synthetic records and checks the derived counts. The 4 tests that need DHIS2 are skipped there, with the reason shown, and are run locally. Results are on the repository's **Actions** tab; the badge above shows the latest.
 
 **Everything together:** `python3 -m unittest discover -s tests -v` runs 16 tests. The 7 that need servers are skipped, with the reason shown, if a server is not running. They include a planted-error test: it sets two deliberately wrong values in DHIS2, checks that exactly the two matching validation rules fire, then restores the correct data.
 
