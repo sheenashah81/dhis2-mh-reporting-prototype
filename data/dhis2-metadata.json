@@ -6,22 +6,21 @@
       "dashboardItems": [
         {
           "contentCount": 1,
-          "height": 20,
-          "href": "/dashboardItems/ukgjIqYgGtp",
-          "id": "ukgjIqYgGtp",
+          "displayText": "Sources: World Bank series under CC BY 4.0. Prenatal care: pregnant women attended at least once by skilled health personnel (original sources UNICEF State of the World's Children and Childinfo, and the DHS Program). Suicide mortality: crude rate for all ages, from the WHO Global Health Observatory via the World Bank; it is mental health context, not a perinatal measure. Population 0-14: UN Population Division via the World Bank. Prenatal care values are household survey estimates, so they exist only for survey years; the United Kingdom has no survey series and shows no data. Independent portfolio prototype with open country-level data; not affiliated with WHO, UNICEF or the DHIS2 team.",
+          "height": 10,
+          "href": "/dashboardItems/EOzOjxC42Cn",
+          "id": "EOzOjxC42Cn",
           "interpretationCount": 0,
           "interpretationLikeCount": 0,
           "reports": [],
           "resources": [],
+          "text": "Sources: World Bank series under CC BY 4.0. Prenatal care: pregnant women attended at least once by skilled health personnel (original sources UNICEF State of the World's Children and Childinfo, and the DHS Program). Suicide mortality: crude rate for all ages, from the WHO Global Health Observatory via the World Bank; it is mental health context, not a perinatal measure. Population 0-14: UN Population Division via the World Bank. Prenatal care values are household survey estimates, so they exist only for survey years; the United Kingdom has no survey series and shows no data. Independent portfolio prototype with open country-level data; not affiliated with WHO, UNICEF or the DHIS2 team.",
           "translations": [],
-          "type": "VISUALIZATION",
+          "type": "TEXT",
           "users": [],
-          "visualization": {
-            "id": "xcee9930a89"
-          },
           "width": 60,
           "x": 0,
-          "y": 0
+          "y": 54
         },
         {
           "contentCount": 1,
@@ -44,43 +43,6 @@
         },
         {
           "contentCount": 1,
-          "height": 14,
-          "href": "/dashboardItems/ymommboHvwO",
-          "id": "ymommboHvwO",
-          "interpretationCount": 0,
-          "interpretationLikeCount": 0,
-          "reports": [],
-          "resources": [],
-          "translations": [],
-          "type": "VISUALIZATION",
-          "users": [],
-          "visualization": {
-            "id": "xb0d5ec12c2"
-          },
-          "width": 60,
-          "x": 0,
-          "y": 40
-        },
-        {
-          "contentCount": 1,
-          "displayText": "Sources: World Bank series under CC BY 4.0. Prenatal care: pregnant women attended at least once by skilled health personnel (original sources UNICEF State of the World's Children and Childinfo, and the DHS Program). Suicide mortality: crude rate for all ages, from the WHO Global Health Observatory via the World Bank; it is mental health context, not a perinatal measure. Population 0-14: UN Population Division via the World Bank. Prenatal care values are household survey estimates, so they exist only for survey years; the United Kingdom has no survey series and shows no data. Independent portfolio prototype with open country-level data; not affiliated with WHO, UNICEF or the DHIS2 team.",
-          "height": 10,
-          "href": "/dashboardItems/EOzOjxC42Cn",
-          "id": "EOzOjxC42Cn",
-          "interpretationCount": 0,
-          "interpretationLikeCount": 0,
-          "reports": [],
-          "resources": [],
-          "text": "Sources: World Bank series under CC BY 4.0. Prenatal care: pregnant women attended at least once by skilled health personnel (original sources UNICEF State of the World's Children and Childinfo, and the DHS Program). Suicide mortality: crude rate for all ages, from the WHO Global Health Observatory via the World Bank; it is mental health context, not a perinatal measure. Population 0-14: UN Population Division via the World Bank. Prenatal care values are household survey estimates, so they exist only for survey years; the United Kingdom has no survey series and shows no data. Independent portfolio prototype with open country-level data; not affiliated with WHO, UNICEF or the DHIS2 team.",
-          "translations": [],
-          "type": "TEXT",
-          "users": [],
-          "width": 60,
-          "x": 0,
-          "y": 54
-        },
-        {
-          "contentCount": 1,
           "height": 20,
           "href": "/dashboardItems/IORJCvVrOFJ",
           "id": "IORJCvVrOFJ",
@@ -97,6 +59,44 @@
           "width": 30,
           "x": 0,
           "y": 20
+        },
+        {
+          "contentCount": 1,
+          "height": 20,
+          "href": "/dashboardItems/ukgjIqYgGtp",
+          "id": "ukgjIqYgGtp",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "xcee9930a89"
+          },
+          "width": 60,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "contentCount": 1,
+          "height": 14,
+          "href": "/dashboardItems/ymommboHvwO",
+          "id": "ymommboHvwO",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "xb0d5ec12c2"
+          },
+          "width": 60,
+          "x": 0,
+          "y": 40
         }
       ],
       "favorites": [],
@@ -114,13 +114,13 @@
       "categoryCombo": {
         "id": "bjDvmb4bfuf"
       },
-      "code": "AMH_VISITS",
-      "description": "Adolescents aged 10-19 attending a first visit to the service in the month. Illustrative form definition.",
+      "code": "AMH_POSITIVE",
+      "description": "Adolescents screened whose result was at or above the questionnaire's referral threshold. Illustrative form definition.",
       "domainType": "AGGREGATE",
-      "id": "DlU5XbDo0cV",
+      "id": "R3wkiMsE6Ib",
       "legendSets": [],
-      "name": "Adolescent first visits",
-      "shortName": "Adolescent first visits",
+      "name": "Adolescents screening positive",
+      "shortName": "Adolescents screening positive",
       "style": {},
       "translations": [],
       "valueType": "INTEGER_ZERO_OR_POSITIVE",
@@ -171,34 +171,17 @@
       "categoryCombo": {
         "id": "bjDvmb4bfuf"
       },
-      "code": "AMH_POSITIVE",
-      "description": "Adolescents screened whose result was at or above the questionnaire's referral threshold. Illustrative form definition.",
+      "code": "AMH_VISITS",
+      "description": "Adolescents aged 10-19 attending a first visit to the service in the month. Illustrative form definition.",
       "domainType": "AGGREGATE",
-      "id": "R3wkiMsE6Ib",
+      "id": "DlU5XbDo0cV",
       "legendSets": [],
-      "name": "Adolescents screening positive",
-      "shortName": "Adolescents screening positive",
+      "name": "Adolescent first visits",
+      "shortName": "Adolescent first visits",
       "style": {},
       "translations": [],
       "valueType": "INTEGER_ZERO_OR_POSITIVE",
       "zeroIsSignificant": true
-    },
-    {
-      "aggregationLevels": [],
-      "aggregationType": "SUM",
-      "attributeValues": [],
-      "categoryCombo": {
-        "id": "bjDvmb4bfuf"
-      },
-      "code": "SP.POP.0014.TO",
-      "domainType": "AGGREGATE",
-      "id": "x3fa43129b5",
-      "legendSets": [],
-      "name": "Population ages 0-14, total",
-      "shortName": "Population 0-14",
-      "translations": [],
-      "valueType": "INTEGER_ZERO_OR_POSITIVE",
-      "zeroIsSignificant": false
     },
     {
       "aggregationLevels": [],
@@ -233,6 +216,23 @@
       "translations": [],
       "valueType": "NUMBER",
       "zeroIsSignificant": false
+    },
+    {
+      "aggregationLevels": [],
+      "aggregationType": "SUM",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "SP.POP.0014.TO",
+      "domainType": "AGGREGATE",
+      "id": "x3fa43129b5",
+      "legendSets": [],
+      "name": "Population ages 0-14, total",
+      "shortName": "Population 0-14",
+      "translations": [],
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "zeroIsSignificant": false
     }
   ],
   "dataSets": [
@@ -249,7 +249,7 @@
       "dataSetElements": [
         {
           "dataElement": {
-            "id": "DlU5XbDo0cV"
+            "id": "BXym761UP5T"
           },
           "dataSet": {
             "id": "vX9bUzgcTN0"
@@ -257,7 +257,7 @@
         },
         {
           "dataElement": {
-            "id": "rPYCbeFMxxT"
+            "id": "DlU5XbDo0cV"
           },
           "dataSet": {
             "id": "vX9bUzgcTN0"
@@ -273,7 +273,7 @@
         },
         {
           "dataElement": {
-            "id": "BXym761UP5T"
+            "id": "rPYCbeFMxxT"
           },
           "dataSet": {
             "id": "vX9bUzgcTN0"
@@ -295,13 +295,13 @@
       "openPeriodsAfterCoEndDate": 0,
       "organisationUnits": [
         {
-          "id": "rczYbC5EGvk"
+          "id": "BtF3q13Wty9"
         },
         {
           "id": "h3SoKC8L1FU"
         },
         {
-          "id": "BtF3q13Wty9"
+          "id": "rczYbC5EGvk"
         }
       ],
       "periodType": "Monthly",
@@ -327,7 +327,7 @@
       "dataSetElements": [
         {
           "dataElement": {
-            "id": "xe673b0e9fc"
+            "id": "x3cfbe35bd3"
           },
           "dataSet": {
             "id": "x71e1ce89b3"
@@ -343,7 +343,7 @@
         },
         {
           "dataElement": {
-            "id": "x3cfbe35bd3"
+            "id": "xe673b0e9fc"
           },
           "dataSet": {
             "id": "x71e1ce89b3"
@@ -363,28 +363,28 @@
       "openPeriodsAfterCoEndDate": 0,
       "organisationUnits": [
         {
-          "id": "x47bc5f06e2"
+          "id": "x28bd2d27a8"
         },
         {
           "id": "x3821e26134"
         },
         {
-          "id": "x5ea2e6c0a0"
-        },
-        {
-          "id": "x56c35f9c1f"
-        },
-        {
-          "id": "xe52db8a205"
-        },
-        {
-          "id": "xb65d7c2213"
+          "id": "x47bc5f06e2"
         },
         {
           "id": "x4f4179e114"
         },
         {
-          "id": "x28bd2d27a8"
+          "id": "x56c35f9c1f"
+        },
+        {
+          "id": "x5ea2e6c0a0"
+        },
+        {
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "xe52db8a205"
         }
       ],
       "periodType": "Yearly",
@@ -429,6 +429,20 @@
     },
     {
       "attributeValues": [],
+      "code": "GBR",
+      "id": "x47bc5f06e2",
+      "level": 2,
+      "name": "United Kingdom",
+      "openingDate": "1900-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/x47bc5f06e2",
+      "shortName": "United Kingdom",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
       "code": "JOR",
       "id": "x5ea2e6c0a0",
       "level": 2,
@@ -453,6 +467,20 @@
       },
       "path": "/x4d314276ba/x3821e26134",
       "shortName": "Kenya",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "LKA",
+      "id": "NLdIkE9NGXP",
+      "level": 2,
+      "name": "Sri Lanka",
+      "openingDate": "2025-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/NLdIkE9NGXP",
+      "shortName": "Sri Lanka",
       "translations": []
     },
     {
@@ -492,34 +520,6 @@
       },
       "path": "/x4d314276ba/x28bd2d27a8",
       "shortName": "Philippines",
-      "translations": []
-    },
-    {
-      "attributeValues": [],
-      "code": "ZAF",
-      "id": "x4f4179e114",
-      "level": 2,
-      "name": "South Africa",
-      "openingDate": "1900-01-01T00:00:00.000",
-      "parent": {
-        "id": "x4d314276ba"
-      },
-      "path": "/x4d314276ba/x4f4179e114",
-      "shortName": "South Africa",
-      "translations": []
-    },
-    {
-      "attributeValues": [],
-      "code": "LKA",
-      "id": "NLdIkE9NGXP",
-      "level": 2,
-      "name": "Sri Lanka",
-      "openingDate": "2025-01-01T00:00:00.000",
-      "parent": {
-        "id": "x4d314276ba"
-      },
-      "path": "/x4d314276ba/NLdIkE9NGXP",
-      "shortName": "Sri Lanka",
       "translations": []
     },
     {
@@ -569,16 +569,16 @@
     },
     {
       "attributeValues": [],
-      "code": "GBR",
-      "id": "x47bc5f06e2",
+      "code": "ZAF",
+      "id": "x4f4179e114",
       "level": 2,
-      "name": "United Kingdom",
+      "name": "South Africa",
       "openingDate": "1900-01-01T00:00:00.000",
       "parent": {
         "id": "x4d314276ba"
       },
-      "path": "/x4d314276ba/x47bc5f06e2",
-      "shortName": "United Kingdom",
+      "path": "/x4d314276ba/x4f4179e114",
+      "shortName": "South Africa",
       "translations": []
     }
   ],
@@ -667,6 +667,114 @@
   ],
   "visualizations": [
     {
+      "aggregationType": "DEFAULT",
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "colSubTotals": false,
+      "colTotals": false,
+      "colorSet": "DEFAULT",
+      "columnDimensions": [
+        "ou"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "x3cfbe35bd3"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "dx"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "fontStyle": {},
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": false,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "qpBSp1GwQB4",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "Prenatal care: Kenya and Nigeria",
+      "noSpaceBetweenColumns": false,
+      "numberType": "VALUE",
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "x3821e26134"
+        },
+        {
+          "id": "x56c35f9c1f"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "2003"
+        },
+        {
+          "id": "2010"
+        },
+        {
+          "id": "2015"
+        }
+      ],
+      "rawPeriods": [
+        "2003",
+        "2010",
+        "2015"
+      ],
+      "regression": false,
+      "regressionType": "NONE",
+      "reportingParams": {
+        "grandParentOrganisationUnit": false,
+        "organisationUnit": false,
+        "parentOrganisationUnit": false,
+        "reportingPeriod": false
+      },
+      "rowDimensions": [
+        "pe"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "seriesKey": {
+        "hidden": false
+      },
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "topLimit": 0,
+      "translations": [],
+      "type": "LINE",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
+    {
       "attributeValues": [],
       "axes": [],
       "categoryDimensions": [],
@@ -716,28 +824,28 @@
       "organisationUnitLevels": [],
       "organisationUnits": [
         {
+          "id": "x28bd2d27a8"
+        },
+        {
           "id": "x3821e26134"
         },
         {
-          "id": "x56c35f9c1f"
+          "id": "x47bc5f06e2"
         },
         {
           "id": "x4f4179e114"
         },
         {
-          "id": "xe52db8a205"
-        },
-        {
-          "id": "x28bd2d27a8"
-        },
-        {
-          "id": "xb65d7c2213"
+          "id": "x56c35f9c1f"
         },
         {
           "id": "x5ea2e6c0a0"
         },
         {
-          "id": "x47bc5f06e2"
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "xe52db8a205"
         }
       ],
       "percentStackedValues": false,
@@ -835,28 +943,28 @@
       "organisationUnitLevels": [],
       "organisationUnits": [
         {
+          "id": "x28bd2d27a8"
+        },
+        {
           "id": "x3821e26134"
         },
         {
-          "id": "x56c35f9c1f"
+          "id": "x47bc5f06e2"
         },
         {
           "id": "x4f4179e114"
         },
         {
-          "id": "xe52db8a205"
-        },
-        {
-          "id": "x28bd2d27a8"
-        },
-        {
-          "id": "xb65d7c2213"
+          "id": "x56c35f9c1f"
         },
         {
           "id": "x5ea2e6c0a0"
         },
         {
-          "id": "x47bc5f06e2"
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "xe52db8a205"
         }
       ],
       "percentStackedValues": false,
@@ -1001,114 +1109,6 @@
       "yearlySeries": []
     },
     {
-      "aggregationType": "DEFAULT",
-      "attributeValues": [],
-      "axes": [],
-      "categoryDimensions": [],
-      "categoryOptionGroupSetDimensions": [],
-      "colSubTotals": false,
-      "colTotals": false,
-      "colorSet": "DEFAULT",
-      "columnDimensions": [
-        "ou"
-      ],
-      "completedOnly": false,
-      "cumulativeValues": false,
-      "dataDimensionItems": [
-        {
-          "dataDimensionItemType": "DATA_ELEMENT",
-          "dataElement": {
-            "id": "x3cfbe35bd3"
-          }
-        }
-      ],
-      "dataElementGroupSetDimensions": [],
-      "digitGroupSeparator": "SPACE",
-      "displayDensity": "NORMAL",
-      "favorites": [],
-      "filterDimensions": [
-        "dx"
-      ],
-      "fixColumnHeaders": false,
-      "fixRowHeaders": false,
-      "fontSize": "NORMAL",
-      "fontStyle": {},
-      "hideEmptyColumns": false,
-      "hideEmptyRowItems": "NONE",
-      "hideEmptyRows": false,
-      "hideLegend": false,
-      "hideSubtitle": false,
-      "hideTitle": false,
-      "icons": [],
-      "id": "qpBSp1GwQB4",
-      "itemOrganisationUnitGroups": [],
-      "legend": {
-        "showKey": false
-      },
-      "name": "Prenatal care: Kenya and Nigeria",
-      "noSpaceBetweenColumns": false,
-      "numberType": "VALUE",
-      "optionalAxes": [],
-      "organisationUnitGroupSetDimensions": [],
-      "organisationUnitLevels": [],
-      "organisationUnits": [
-        {
-          "id": "x3821e26134"
-        },
-        {
-          "id": "x56c35f9c1f"
-        }
-      ],
-      "percentStackedValues": false,
-      "periods": [
-        {
-          "id": "2003"
-        },
-        {
-          "id": "2010"
-        },
-        {
-          "id": "2015"
-        }
-      ],
-      "rawPeriods": [
-        "2003",
-        "2010",
-        "2015"
-      ],
-      "regression": false,
-      "regressionType": "NONE",
-      "reportingParams": {
-        "grandParentOrganisationUnit": false,
-        "organisationUnit": false,
-        "parentOrganisationUnit": false,
-        "reportingPeriod": false
-      },
-      "rowDimensions": [
-        "pe"
-      ],
-      "rowSubTotals": false,
-      "rowTotals": false,
-      "series": [],
-      "seriesKey": {
-        "hidden": false
-      },
-      "showData": true,
-      "showDimensionLabels": false,
-      "showHierarchy": false,
-      "skipRounding": false,
-      "sortOrder": 0,
-      "sorting": [],
-      "subscribers": [],
-      "topLimit": 0,
-      "translations": [],
-      "type": "LINE",
-      "userOrganisationUnit": false,
-      "userOrganisationUnitChildren": false,
-      "userOrganisationUnitGrandChildren": false,
-      "yearlySeries": []
-    },
-    {
       "attributeValues": [],
       "axes": [],
       "categoryDimensions": [],
@@ -1158,28 +1158,28 @@
       "organisationUnitLevels": [],
       "organisationUnits": [
         {
+          "id": "x28bd2d27a8"
+        },
+        {
           "id": "x3821e26134"
         },
         {
-          "id": "x56c35f9c1f"
+          "id": "x47bc5f06e2"
         },
         {
           "id": "x4f4179e114"
         },
         {
-          "id": "xe52db8a205"
-        },
-        {
-          "id": "x28bd2d27a8"
-        },
-        {
-          "id": "xb65d7c2213"
+          "id": "x56c35f9c1f"
         },
         {
           "id": "x5ea2e6c0a0"
         },
         {
-          "id": "x47bc5f06e2"
+          "id": "xb65d7c2213"
+        },
+        {
+          "id": "xe52db8a205"
         }
       ],
       "percentStackedValues": false,

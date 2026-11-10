@@ -18,7 +18,7 @@ import random
 from datetime import date
 
 SEED = 20261110
-OUT = os.path.join(os.path.dirname(__file__), "..", "data", "synthetic")
+OUT = os.environ.get("SYNTHETIC_OUT") or os.path.join(os.path.dirname(__file__), "..", "data", "synthetic")
 
 NS = "https://example.org/illustrative"          # illustrative namespace, not a real one
 TAG = {"system": f"{NS}/data-status", "code": "synthetic", "display": "Synthetic test data"}

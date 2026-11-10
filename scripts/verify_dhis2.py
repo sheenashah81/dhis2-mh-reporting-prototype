@@ -66,6 +66,9 @@ def strip_users(node):
     elif isinstance(node, list):
         for value in node:
             strip_users(value)
+        # DHIS2 returns lists in no fixed order; sort so the exported file is identical on every run
+        if node and all(isinstance(v, dict) for v in node):
+            node.sort(key=lambda v: (str(v.get("code", "")), str(v.get("id", "")), json.dumps(v, sort_keys=True)))
 
 
 strip_users(metadata)
