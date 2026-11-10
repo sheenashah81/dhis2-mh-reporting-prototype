@@ -1,6 +1,6 @@
 # Requirements and architecture package: adolescent mental health information exchange, Sri Lanka
 
-Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 7 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
+Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 8 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
 
 ## 1. Purpose, scope and status
 
@@ -169,6 +169,63 @@ Solid arrows are the main flows; dashed outlines mark components the sources do 
 
 ### Trust and hosting boundary
 Everything inside "National services" is expected to run on government-controlled infrastructure within Sri Lanka (IR-17). The demonstration runs on a laptop and does not meet this; it shows interfaces and data shapes only.
+
+## 7. FHIR approach
+
+How the individual and aggregate flows would be expressed in HL7 FHIR Release 4, which the national standards name as the exchange format (IR-06). The content of Sri Lanka's national FHIR profile was not found in the sources read, so everything below is an illustrative profile for the demonstration. It makes no claim to conform to, or to stand in for, the national profile.
+
+### Resources and what each carries
+| Resource | Used for | Link to the national minimal dataset | Requirements |
+|---|---|---|---|
+| Patient | The adolescent: PHN identifier, birth date, gender | Healthcare recipient demographic data (Tables 3-4) | IR-01, IR-02 |
+| Organization | The facility, with its HIN as identifier | Healthcare Institution Number, name | IR-04 |
+| Practitioner | The clinician, with provider identifier | Provider identifier | IR-05 |
+| Encounter | The visit: facility, clinician, date, type, reason | Healthcare encounter output (Table 5) | IR-06 |
+| Observation | The screening outcome: instrument, score or result, date | Health risk assessment: type, outcome, date (Table 6) | IR-08 |
+| ServiceRequest | The referral for an adolescent who screens positive | Referral as a recorded encounter output (7.7.1) | IR-09 |
+| CarePlan | The follow-up care plan | Follow-up care plan (Table 6) | IR-09 |
+| Consent | Consent to share the record; design only | None: a gap | IR-13, IR-14 |
+| AuditEvent | The record of who created, read, changed or deleted data | Event log requirement (6.3.3) | IR-16 |
+| Bundle | A submission of the above as one transaction | Minimal dataset submission (3.2.5) | IR-06 |
+| Measure and MeasureReport | The definition of the four counts, and the monthly report of them | Aggregate exchange (7.5.2) | IR-07, IR-21 |
+
+The mapping of screening to Observation, and of the follow-up plan to CarePlan, is the author's design choice; the national standard names the data fields, not the FHIR resources.
+
+### What the illustrative profile constrains
+- **Patient:** a PHN identifier is required; birth date is required; the person is aged 10 to 19 at the encounter.
+- **Observation (screening):** a code from the illustrative screening code list; a result; a link to the patient, the encounter and the performer; a date.
+- **ServiceRequest:** may exist only where a linked screening Observation is positive.
+- **MeasureReport:** period is one calendar month; reporter is a facility identified by HIN; four groups, one for each count (`AMH_VISITS`, `AMH_SCREENED`, `AMH_POSITIVE`, `AMH_REFERRED`).
+- **Every resource** carries a tag marking it synthetic.
+
+The profile is written as FHIR StructureDefinition files in the repository and checked with the official HL7 FHIR validator in the automated tests. The tooling needed to run it is to be confirmed when the build starts.
+
+### Identifiers and codes
+- **Identifiers.** The demonstration uses synthetic PHN-style and HIN-style values that deliberately do not follow the real formats, so they cannot be mistaken for real people or facilities, under namespace URIs that are labelled illustrative.
+- **Screening instrument.** No national instrument or code list was found (IR-11). The demonstration uses a small illustrative code list and does not name a real instrument as the national choice.
+- **Clinical vocabularies.** ICD-10, ICPC-2 and SNOMED CT are named in the national standard (IR-10). Their licence terms have not been checked, so none is used in the demonstration. A real design would check each before use, in particular SNOMED CT, which has its own licensing arrangements.
+
+### From the MeasureReport to DHIS2
+| FHIR element | DHIS2 element |
+|---|---|
+| MeasureReport.reporter (facility, HIN) | Organisation unit, matched by code |
+| MeasureReport.period (one month) | Period, monthly |
+| MeasureReport.group code (`AMH_VISITS` and so on) | Data element, matched by code |
+| MeasureReport.group.measureScore or count | Data value |
+
+The counts are sent through the DHIS2 web interface for data values, matching organisation units and data elements by code. ADX is the standard the national document recommends for aggregate exchange (IR-07); whether the local DHIS2 instance accepts it is to be tested, and if it does not, the package will say so and use the data values route.
+
+### What the demonstration proves, and what it does not
+**Checks the automated tests make, using synthetic data only:**
+1. Every generated resource is valid against the illustrative profile.
+2. Identifiers and facility codes are present and well formed.
+3. The counts derived from the individual records equal the counts expected from the generated data (IR-21).
+4. The three validation rules hold on the derived counts (FR-03).
+5. No individual record is sent to DHIS2 (IR-18).
+6. Every resource is tagged synthetic.
+7. In a local run: the counts imported into DHIS2 equal the counts in the report.
+
+**What it does not prove.** Conformance to the national FHIR profile; a working interoperability layer, registry or national record (stand-ins only); consent handling for adolescents (IR-14); hosting or approval requirements (IR-17, IR-19); behaviour at national scale; or the performance of DHIS2 as a receiver of ADX. Any public FHIR test server shows data to everyone and may be reset, so only synthetic records are ever sent to it.
 
 ## Open questions for later sections
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
