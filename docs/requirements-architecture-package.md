@@ -227,7 +227,35 @@ The counts are sent through the DHIS2 web interface for data values, matching or
 
 **What it does not prove.** Conformance to the national FHIR profile; a working interoperability layer, registry or national record (stand-ins only); consent handling for adolescents (IR-14); hosting or approval requirements (IR-17, IR-19); behaviour at national scale; or the performance of DHIS2 as a receiver of ADX. Any public FHIR test server shows data to everyone and may be reset, so only synthetic records are ever sent to it.
 
+## 8. Alignment with WHO guidance
+
+This section records what WHO guidance exists that a Sri Lankan adolescent mental health reporting design could build on, what was checked, and what follows for this package. Sources are in `docs/research-sri-lanka.md` (sources 12 to 15), read on 2026-11-10.
+
+### What SMART Guidelines are, in one paragraph
+WHO's SMART Guidelines turn a clinical guideline into material a digital system can use, in layers. WHO's published list labels its **digital adaptation kits** (DAKs) as the operational layer (L2) and its HL7 FHIR implementation guides as the machine-readable layer (L3). Each kit links a data dictionary, decision-support logic, an indicator table and functional and non-functional requirements. The narrative guideline (L1) and executable software (L4) layers are described in secondary sources found by search, not in the WHO pages read, so they are not relied on here.
+
+### What exists for mental health
+| Question | Finding | Source |
+|---|---|---|
+| Is there a published DAK or SMART Guideline for mental health, depression or adolescent mental health? | **No.** WHO's SMART Guidelines page (marked last updated November 2025) lists published kits for antenatal care, family planning, postnatal care, HIV, tuberculosis, child health in humanitarian emergencies, immunizations, birth defects surveillance, infectious disease surveillance and others. None is on mental health. | Source 12 |
+| Is one announced? | The only item listed as upcoming is community health. A 2025 conference abstract mentions a framework for a kit on depressive and psychotic disorders; it was seen only as a search result, so it is an unverified lead, not evidence that one is under way. | Sources 12, 13 |
+| What clinical guidance does WHO provide for mental health in general health care? | The mhGAP programme: the mhGAP guideline (third edition, 20 November 2023) and the mhGAP Intervention Guide, for non-specialist health workers. The 2010 version of the Intervention Guide names developmental and behavioural disorders in children and adolescents, depression and self-harm/suicide among its priority conditions. These are clinical, not data-exchange, products. | Sources 14, 15 |
+| Is there a digital adaptation of the adolescent content? | None was found. | Sources 12, 14 |
+
+One inconsistency is recorded rather than resolved: an earlier WHO brief (February 2022) lists a kit on adolescent sexual and reproductive health, which does not appear in the current SMART Guidelines list. It does not concern mental health either way.
+
+### What follows for this package
+1. **There is no WHO L2 or L3 content to inherit for this use case.** The data elements, validation rules and the illustrative FHIR profile in sections 4 and 7 are therefore the package's own design, labelled illustrative. They are not a DAK and are not presented as WHO-aligned.
+2. **The DAK structure is still a sound template for the gap.** Personas, a workflow, a data dictionary, decision rules and aggregate indicators are what sections 3, 4 and 7 already contain. If WHO publishes a kit, the work is to map the package's data dictionary to the kit's, not to rebuild it. This is design intent, not something demonstrated.
+3. **The screening instrument and referral threshold are not defined here.** Both are clinical choices for the Ministry and its specialists, informed by mhGAP and national guidance. The demonstration uses a labelled illustrative result code and no real instrument.
+4. **Licence limits reuse.** The mhGAP guideline is published under CC BY-NC-SA 3.0 IGO. The package cites it and does not copy its text. This prototype claims no conformance to any WHO SMART Guideline, kit or implementation guide.
+5. **The design stays open to WHO content.** Terminology and resource choices in section 7 use standard FHIR R4 and national code systems, so a later FHIR implementation guide for mental health could be adopted without rebuilding the exchange layer.
+
+### Not checked
+Whether WHO or the Ministry has indicator guidance specific to adolescent mental health service reporting; the content of the current mhGAP Intervention Guide edition beyond the listings above; and whether Sri Lanka's Ministry has adapted mhGAP nationally. These are added to the open questions.
+
 ## Open questions for later sections
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
 - The age bands and sex disaggregation required for equity analysis.
 - Consent and privacy rules for adolescents, and who may see which data.
+- Whether WHO or the Ministry of Health has indicator guidance for adolescent mental health service reporting, and whether mhGAP has been adapted nationally in Sri Lanka (section 8).
