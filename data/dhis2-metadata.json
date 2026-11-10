@@ -39,12 +39,12 @@
             "id": "x53e4127df1"
           },
           "width": 30,
-          "x": 0,
+          "x": 30,
           "y": 20
         },
         {
           "contentCount": 1,
-          "height": 20,
+          "height": 14,
           "href": "/dashboardItems/ymommboHvwO",
           "id": "ymommboHvwO",
           "interpretationCount": 0,
@@ -57,9 +57,9 @@
           "visualization": {
             "id": "xb0d5ec12c2"
           },
-          "width": 30,
-          "x": 30,
-          "y": 20
+          "width": 60,
+          "x": 0,
+          "y": 40
         },
         {
           "contentCount": 1,
@@ -77,11 +77,11 @@
           "users": [],
           "width": 60,
           "x": 0,
-          "y": 40
+          "y": 54
         },
         {
           "contentCount": 1,
-          "height": 29,
+          "height": 20,
           "href": "/dashboardItems/IORJCvVrOFJ",
           "id": "IORJCvVrOFJ",
           "interpretationCount": 0,
@@ -94,9 +94,9 @@
           "visualization": {
             "id": "qpBSp1GwQB4"
           },
-          "width": 20,
+          "width": 30,
           "x": 0,
-          "y": 50
+          "y": 20
         }
       ],
       "favorites": [],
@@ -107,6 +107,82 @@
     }
   ],
   "dataElements": [
+    {
+      "aggregationLevels": [],
+      "aggregationType": "SUM",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "AMH_VISITS",
+      "description": "Adolescents aged 10-19 attending a first visit to the service in the month. Illustrative form definition.",
+      "domainType": "AGGREGATE",
+      "id": "DlU5XbDo0cV",
+      "legendSets": [],
+      "name": "Adolescent first visits",
+      "shortName": "Adolescent first visits",
+      "style": {},
+      "translations": [],
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "zeroIsSignificant": true
+    },
+    {
+      "aggregationLevels": [],
+      "aggregationType": "SUM",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "AMH_REFERRED",
+      "description": "Adolescents screening positive who were referred or received support. Illustrative form definition.",
+      "domainType": "AGGREGATE",
+      "id": "BXym761UP5T",
+      "legendSets": [],
+      "name": "Adolescents referred or supported",
+      "shortName": "Adolescents referred or supported",
+      "style": {},
+      "translations": [],
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "zeroIsSignificant": true
+    },
+    {
+      "aggregationLevels": [],
+      "aggregationType": "SUM",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "AMH_SCREENED",
+      "description": "Adolescents among those visiting who completed a standard mental health screening questionnaire. Illustrative form definition",
+      "domainType": "AGGREGATE",
+      "id": "rPYCbeFMxxT",
+      "legendSets": [],
+      "name": "Adolescents screened",
+      "shortName": "Adolescents screened",
+      "style": {},
+      "translations": [],
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "zeroIsSignificant": true
+    },
+    {
+      "aggregationLevels": [],
+      "aggregationType": "SUM",
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "AMH_POSITIVE",
+      "description": "Adolescents screened whose result was at or above the questionnaire's referral threshold. Illustrative form definition.",
+      "domainType": "AGGREGATE",
+      "id": "R3wkiMsE6Ib",
+      "legendSets": [],
+      "name": "Adolescents screening positive",
+      "shortName": "Adolescents screening positive",
+      "style": {},
+      "translations": [],
+      "valueType": "INTEGER_ZERO_OR_POSITIVE",
+      "zeroIsSignificant": true
+    },
     {
       "aggregationLevels": [],
       "aggregationType": "SUM",
@@ -165,7 +241,7 @@
       "categoryCombo": {
         "id": "bjDvmb4bfuf"
       },
-      "code": "OPEN_INDICATORS_ANNUAL",
+      "code": "AMH_MONTHLY",
       "compulsoryDataElementOperands": [],
       "compulsoryFieldsCompleteOnly": false,
       "dataElementDecoration": false,
@@ -173,12 +249,82 @@
       "dataSetElements": [
         {
           "dataElement": {
-            "id": "x3cfbe35bd3"
+            "id": "DlU5XbDo0cV"
           },
           "dataSet": {
-            "id": "x71e1ce89b3"
+            "id": "vX9bUzgcTN0"
           }
         },
+        {
+          "dataElement": {
+            "id": "rPYCbeFMxxT"
+          },
+          "dataSet": {
+            "id": "vX9bUzgcTN0"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "R3wkiMsE6Ib"
+          },
+          "dataSet": {
+            "id": "vX9bUzgcTN0"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "BXym761UP5T"
+          },
+          "dataSet": {
+            "id": "vX9bUzgcTN0"
+          }
+        }
+      ],
+      "description": "Illustrative monthly facility form for adolescent mental health screening. Synthetic demonstration; no real facility or patient data.",
+      "displayOptions": "{\"0\": \"{\", \"1\": \"}\", \"tabsDirection\": \"horizontal\"}",
+      "expiryDays": 0.0,
+      "fieldCombinationRequired": false,
+      "id": "vX9bUzgcTN0",
+      "indicators": [],
+      "legendSets": [],
+      "mobile": false,
+      "name": "Adolescent mental health screening (monthly, illustrative)",
+      "noValueRequiresComment": false,
+      "notifyCompletingUser": false,
+      "openFuturePeriods": 0,
+      "openPeriodsAfterCoEndDate": 0,
+      "organisationUnits": [
+        {
+          "id": "rczYbC5EGvk"
+        },
+        {
+          "id": "h3SoKC8L1FU"
+        },
+        {
+          "id": "BtF3q13Wty9"
+        }
+      ],
+      "periodType": "Monthly",
+      "renderAsTabs": false,
+      "renderHorizontally": false,
+      "shortName": "AMH screening monthly",
+      "skipOffline": false,
+      "timelyDays": 15.0,
+      "translations": [],
+      "validCompleteOnly": false,
+      "version": 0
+    },
+    {
+      "attributeValues": [],
+      "categoryCombo": {
+        "id": "bjDvmb4bfuf"
+      },
+      "code": "OPEN_INDICATORS_ANNUAL",
+      "compulsoryDataElementOperands": [],
+      "compulsoryFieldsCompleteOnly": false,
+      "dataElementDecoration": false,
+      "dataInputPeriods": [],
+      "dataSetElements": [
         {
           "dataElement": {
             "id": "xe673b0e9fc"
@@ -190,6 +336,14 @@
         {
           "dataElement": {
             "id": "x3fa43129b5"
+          },
+          "dataSet": {
+            "id": "x71e1ce89b3"
+          }
+        },
+        {
+          "dataElement": {
+            "id": "x3cfbe35bd3"
           },
           "dataSet": {
             "id": "x71e1ce89b3"
@@ -356,6 +510,65 @@
     },
     {
       "attributeValues": [],
+      "code": "LKA",
+      "id": "NLdIkE9NGXP",
+      "level": 2,
+      "name": "Sri Lanka",
+      "openingDate": "2025-01-01T00:00:00.000",
+      "parent": {
+        "id": "x4d314276ba"
+      },
+      "path": "/x4d314276ba/NLdIkE9NGXP",
+      "shortName": "Sri Lanka",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "TESTFAC-A",
+      "description": "Synthetic facility for demonstration. Not a real facility.",
+      "id": "BtF3q13Wty9",
+      "level": 3,
+      "name": "Synthetic Clinic A",
+      "openingDate": "2025-01-01T00:00:00.000",
+      "parent": {
+        "id": "NLdIkE9NGXP"
+      },
+      "path": "/x4d314276ba/NLdIkE9NGXP/BtF3q13Wty9",
+      "shortName": "Synthetic Clinic A",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "TESTFAC-B",
+      "description": "Synthetic facility for demonstration. Not a real facility.",
+      "id": "rczYbC5EGvk",
+      "level": 3,
+      "name": "Synthetic Clinic B",
+      "openingDate": "2025-01-01T00:00:00.000",
+      "parent": {
+        "id": "NLdIkE9NGXP"
+      },
+      "path": "/x4d314276ba/NLdIkE9NGXP/rczYbC5EGvk",
+      "shortName": "Synthetic Clinic B",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "TESTFAC-C",
+      "description": "Synthetic facility for demonstration. Not a real facility.",
+      "id": "h3SoKC8L1FU",
+      "level": 3,
+      "name": "Synthetic Clinic C",
+      "openingDate": "2025-01-01T00:00:00.000",
+      "parent": {
+        "id": "NLdIkE9NGXP"
+      },
+      "path": "/x4d314276ba/NLdIkE9NGXP/h3SoKC8L1FU",
+      "shortName": "Synthetic Clinic C",
+      "translations": []
+    },
+    {
+      "attributeValues": [],
       "code": "GBR",
       "id": "x47bc5f06e2",
       "level": 2,
@@ -366,6 +579,89 @@
       },
       "path": "/x4d314276ba/x47bc5f06e2",
       "shortName": "United Kingdom",
+      "translations": []
+    }
+  ],
+  "validationRules": [
+    {
+      "attributeValues": [],
+      "code": "AMH_VR1",
+      "description": "Adolescent screened is replaced here by adolescents: the number of adolescents screened in a month cannot exceed the number of adolescent first visits. Illustrative form rule.",
+      "id": "NgYq6UGRyqZ",
+      "importance": "HIGH",
+      "instruction": "Adolescents screened cannot exceed adolescent first visits.",
+      "leftSide": {
+        "expression": "#{rPYCbeFMxxT}",
+        "missingValueStrategy": "SKIP_IF_ALL_VALUES_MISSING",
+        "slidingWindow": false,
+        "translations": []
+      },
+      "name": "AMH 1: Screened does not exceed first visits",
+      "operator": "less_than_or_equal_to",
+      "organisationUnitLevels": [],
+      "periodType": "Monthly",
+      "rightSide": {
+        "expression": "#{DlU5XbDo0cV}",
+        "missingValueStrategy": "NEVER_SKIP",
+        "slidingWindow": false,
+        "translations": []
+      },
+      "shortName": "AMH screened <= visits",
+      "skipFormValidation": false,
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "AMH_VR2",
+      "description": "Adolescents screening positive cannot exceed adolescents screened. Illustrative form rule.",
+      "id": "GOMb7RaPQSf",
+      "importance": "HIGH",
+      "instruction": "Adolescents screening positive cannot exceed adolescents screened.",
+      "leftSide": {
+        "expression": "#{R3wkiMsE6Ib}",
+        "missingValueStrategy": "SKIP_IF_ALL_VALUES_MISSING",
+        "slidingWindow": false,
+        "translations": []
+      },
+      "name": "AMH 2: Screening positive does not exceed screened",
+      "operator": "less_than_or_equal_to",
+      "organisationUnitLevels": [],
+      "periodType": "Monthly",
+      "rightSide": {
+        "expression": "#{rPYCbeFMxxT}",
+        "missingValueStrategy": "NEVER_SKIP",
+        "slidingWindow": false,
+        "translations": []
+      },
+      "shortName": "AMH screened<=visits",
+      "skipFormValidation": false,
+      "translations": []
+    },
+    {
+      "attributeValues": [],
+      "code": "AMH_VR3",
+      "description": "Adolescents referred or supported cannot exceed adolescents screening positive. Illustrative form rule.",
+      "id": "BLc7QEZOoSV",
+      "importance": "HIGH",
+      "instruction": "Adolescents referred or supported cannot exceed adolescents screening positive.",
+      "leftSide": {
+        "expression": "#{BXym761UP5T}",
+        "missingValueStrategy": "SKIP_IF_ALL_VALUES_MISSING",
+        "slidingWindow": false,
+        "translations": []
+      },
+      "name": "AMH 3: Referred does not exceed screening positive",
+      "operator": "less_than_or_equal_to",
+      "organisationUnitLevels": [],
+      "periodType": "Monthly",
+      "rightSide": {
+        "expression": "#{R3wkiMsE6Ib}",
+        "missingValueStrategy": "NEVER_SKIP",
+        "slidingWindow": false,
+        "translations": []
+      },
+      "shortName": "AMH referred<=positive",
+      "skipFormValidation": false,
       "translations": []
     }
   ],

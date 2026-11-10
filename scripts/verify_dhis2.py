@@ -23,7 +23,10 @@ def get(path):
 units = get("/api/organisationUnits?paging=false&fields=code,name,level,parent[code]&order=level")["organisationUnits"]
 for unit in units:
     print(unit["level"], unit["code"], unit["name"], unit.get("parent", {}).get("code", "-"))
-assert len(units) == 9 and [u["level"] for u in units].count(2) == 8
+# earlier build: 1 root + 8 countries. Sri Lanka case adds LKA (level 2) and 3 synthetic clinics (level 3).
+levels = collections.Counter(u["level"] for u in units)
+assert len(units) == 13 and levels == {1: 1, 2: 9, 3: 3}, f"unexpected organisation units: {dict(levels)}"
+assert {u["code"] for u in units if u["level"] == 3} == {"TESTFAC-A", "TESTFAC-B", "TESTFAC-C"}
 
 data_set = get("/api/dataSets?filter=code:eq:OPEN_INDICATORS_ANNUAL&fields=id")["dataSets"][0]["id"]
 root = get("/api/organisationUnits?filter=code:eq:OID&fields=id")["organisationUnits"][0]["id"]
@@ -41,7 +44,15 @@ print("in DHIS2:", dict(in_dhis2))
 print("in CSV:  ", dict(expected))
 assert in_dhis2 == expected, "value counts differ"
 
-metadata = get("/api/metadata.json?organisationUnits=true&dataElements=true&dataSets=true&visualizations=true&dashboards=true&skipSharing=true")
+# Sri Lanka case: form elements, data set and validation rules must exist before export
+amh_elements = {d["code"] for d in get("/api/dataElements?filter=code:like:AMH_&fields=code&paging=false")["dataElements"]}
+assert amh_elements == {"AMH_VISITS", "AMH_SCREENED", "AMH_POSITIVE", "AMH_REFERRED"}, amh_elements
+assert [d["code"] for d in get("/api/dataSets?filter=code:eq:AMH_MONTHLY&fields=code")["dataSets"]] == ["AMH_MONTHLY"]
+amh_rules = {r["code"] for r in get("/api/validationRules?fields=code&paging=false")["validationRules"]}
+assert amh_rules == {"AMH_VR1", "AMH_VR2", "AMH_VR3"}, amh_rules
+print("AMH form elements, data set and 3 validation rules present")
+
+metadata = get("/api/metadata.json?organisationUnits=true&dataElements=true&dataSets=true&validationRules=true&visualizations=true&dashboards=true&skipSharing=true")
 metadata.pop("system", None)
 
 
