@@ -23,6 +23,8 @@ Design proposal, not a description of Sri Lanka's deployed systems. Component na
 - **Section 6, reference architecture:** one diagram of the components and the two flows, plus a responsibilities table.
 - **Section 7, FHIR approach:** which resources and where profiling is needed; terminology choices and their licence implications (SNOMED CT needs a licence check before use); what the demonstration proves and what it does not.
 
-## Decisions for the author
-1. Include the individual flow as a design, or keep the package to the aggregate flow only? Recommended: include it as design, demonstrate only the aggregate flow.
-2. Demonstration target: a public FHIR test server with synthetic data only. Public servers are visible to everyone, so nothing but clearly synthetic records may be sent.
+## Decisions (author approved 2026-11-10)
+1. Both flows are in the package: the individual flow as design and as the source of the demonstration data; the aggregate flow as the reporting route into DHIS2.
+2. One combined pipeline: synthetic adolescent screening records (labelled synthetic) are stored on a FHIR server, counted per facility per month, and sent to DHIS2. Section 7 of the package describes it.
+3. The FHIR server runs locally in Docker, started with one command. Automated tests (FHIR validation, count checks) run on GitHub when the repository is published; DHIS2 import is shown from a local run with evidence in `evidence/`. A few commands against the public HAPI test server give a zero-install check, using synthetic data only.
+4. The repository stays local until the author decides to publish; visibility is never changed without explicit approval.
