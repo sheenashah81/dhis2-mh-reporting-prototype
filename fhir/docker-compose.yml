@@ -1,0 +1,13 @@
+# Local FHIR R4 server (HAPI FHIR) for the synthetic-data demonstration.
+# Start:  docker compose -f fhir/docker-compose.yml up -d
+# Stop:   docker compose -f fhir/docker-compose.yml down
+# Data is held inside the container and is lost on `down`; it is rebuilt from
+# the generated synthetic files by scripts/load_fhir.py. Synthetic data only.
+services:
+  fhir:
+    image: hapiproject/hapi:v7.4.0
+    ports:
+      - "8090:8080"
+    environment:
+      hapi.fhir.fhir_version: R4
+      hapi.fhir.allow_external_references: "true"
