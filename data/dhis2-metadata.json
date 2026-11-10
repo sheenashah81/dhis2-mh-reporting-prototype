@@ -679,7 +679,7 @@
     {
       "attributeValues": [],
       "code": "AMH_VR1",
-      "description": "Adolescent screened is replaced here by adolescents: the number of adolescents screened in a month cannot exceed the number of adolescent first visits. Illustrative form rule.",
+      "description": "The number of adolescents screened in a month cannot exceed the number of adolescent first visits. Illustrative form rule.",
       "id": "NgYq6UGRyqZ",
       "importance": "HIGH",
       "instruction": "Adolescents screened cannot exceed adolescent first visits.",
@@ -726,7 +726,7 @@
         "slidingWindow": false,
         "translations": []
       },
-      "shortName": "AMH screened<=visits",
+      "shortName": "AMH positive <= screened",
       "skipFormValidation": false,
       "translations": []
     },
