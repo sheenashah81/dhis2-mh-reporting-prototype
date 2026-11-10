@@ -1,0 +1,55 @@
+# Runs the automated tests on every push and pull request.
+# Offline job: tests of the synthetic data, no servers.
+# FHIR job: starts a local HAPI FHIR server in a container and runs the FHIR-side tests.
+# The DHIS2 tests need a DHIS2 instance holding the Sri Lanka build and are skipped here
+# (the reason is printed). They are run locally; see README.md.
+# All data is synthetic.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Synthetic data (offline), Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest tests.test_synthetic_data -v
+
+  fhir:
+    name: FHIR server and derived counts
+    runs-on: ubuntu-latest
+    services:
+      fhir:
+        image: hapiproject/hapi:v7.4.0
+        ports:
+          - 8090:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait for the FHIR server
+        run: |
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8090/fhir/metadata || true)
+            [ "$code" = "200" ] && echo "FHIR server ready after $((i*5))s" && exit 0
+            sleep 5
+          done
+          echo "FHIR server did not start" && exit 1
+      - name: Load the synthetic records and check the derived counts
+        run: python -m unittest tests.test_pipeline_live.FhirSide -v
+      - name: Full test run (DHIS2 tests are skipped, with the reason shown)
+        run: python -m unittest discover -s tests -v
