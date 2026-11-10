@@ -1,6 +1,6 @@
 # Requirements and architecture package: adolescent mental health information exchange, Sri Lanka
 
-Draft 0.1, 2026-11-07. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 8 to 11 follow the outline in `docs/requirements-architecture-outline.md` and are not yet written.
+Draft 0.2, 2026-11-10. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. Sections 1 to 11 follow the outline in `docs/requirements-architecture-outline.md`.
 
 ## 1. Purpose, scope and status
 
@@ -322,7 +322,37 @@ A costing template in a spreadsheet would follow this structure. Whether a publi
 ### What this does not do
 It does not estimate effort or cost, does not assume any component exists, and does not replace national planning. The sequence is a design argument from the dependencies in section 6; the demonstration does not test it.
 
-## Open questions for later sections
+## 11. Risks, assumptions and open questions
+
+### Assumptions
+Each assumption is a statement the design relies on and that has not been confirmed.
+| # | Assumption | Where it matters | How it would be checked |
+|---|---|---|---|
+| A1 | The national identity, registry and record components described in the standards (NDHGS v2) are, or will be, in service | Sections 5, 6, phase 3 of section 10 | Phase 0: ask the Ministry; the sources read describe specifications, not deployment status |
+| A2 | A routine reporting system based on DHIS2 exists or can be used for national aggregate reporting | Sections 6, 9 | Phase 0; the sources read do not confirm DHIS2's role |
+| A3 | Adolescents attending a facility can be identified well enough to link records, or counts can be derived without linking | IR-03 | Open: the sources are silent on adolescents without identity documents |
+| A4 | A national screening instrument and referral pathway exist or will be agreed | IR-08, IR-09, IR-11 | Clinical leads; none is assumed in the demonstration |
+| A5 | Four counts (visits, screened, positive, referred) are the right monthly minimum | Section 4; the DHIS2 form | Review with service managers; the form is illustrative |
+
+### Risks
+| # | Risk | Effect | Response in the design | Status |
+|---|---|---|---|---|
+| R1 | Building what already exists nationally | Duplicated effort, a parallel system | Phase 0 confirms existing components before anything is built; the package connects to national components | Open until A1 and A2 are confirmed |
+| R2 | Sensitive data on adolescents is exposed | Harm to adolescents; loss of trust | Aggregate only to DHIS2 (IR-18); consent and access rules before individual exchange (IR-14); in-country hosting (IR-17) | Design only; consent rules are a gap |
+| R3 | Counts from individual records and from manual entry disagree | Distrust of the figures | Same three validation rules on both routes; reconciliation (IR-21) | Shown on synthetic data only |
+| R4 | Small numbers identify individuals | Privacy breach in small facilities or districts | Not yet addressed: needs a suppression or aggregation rule agreed with the Ministry | Open |
+| R5 | A screening result is miscounted because the instrument or code list differs from the national one | Wrong figures | Codes and thresholds are taken from national clinical guidance, not set by the design | Open (A4) |
+| R6 | Clinic staff do not enter or send data reliably | Incomplete reporting | Adoption and data-quality indicators in the M&E framework; manual route first as a baseline | Framework still to write |
+| R7 | The demonstration is read as evidence of a working national system | Overstated claims | Every section states what is design, synthetic or simulated; section 9 lists what the demonstration does not show | Controlled by wording; reviewed each section |
+| R8 | Licence terms restrict reuse of standards, terminologies or WHO content | Unlawful copying; blocked adoption | Licences checked before use; WHO text cited, not copied; clinical vocabularies not used until checked | Ongoing |
+| R9 | Dependence on one software product | Lock-in | Standards (FHIR, ADX) at the boundaries; component responsibilities written as functions, not products | Design only |
+
+### What the evidence cannot support
+- **Service use.** No open, machine-readable routine series on adolescent mental health service use in Sri Lanka was found in the sources searched (listed with dates in the research register). Survey prevalence estimates exist, and some service statistics appear in published institutional reports that could not be opened. The package therefore sets no baseline or target for service use.
+- **System status.** Statements about Sri Lanka's digital systems rest on specifications and a case study, not on confirmation that they run.
+- **Effect.** Nothing here shows that the design improves reporting or care; that is what the M&E framework is meant to measure in a real pilot.
+
+## Open questions
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
 - The age bands and sex disaggregation required for equity analysis.
 - Consent and privacy rules for adolescents, and who may see which data.

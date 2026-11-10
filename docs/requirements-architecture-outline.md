@@ -14,7 +14,7 @@ Outline for the centrepiece document: requirements and architecture for adolesce
 | 8 | WHO SMART Guidelines alignment | Which WHO guidance applies to adolescent mental health screening, and whether a digital adaptation kit exists for it | WHO publications (existence to verify, not assumed) | Drafted in the package (no mental health kit found) |
 | 9 | Demonstration | Synthetic-data exchange: clinic counts from DHIS2 expressed as a FHIR MeasureReport and exchanged with a public FHIR test server; what it proves and what it does not | `scripts/` (to build) | Drafted in the package; built as a local pipeline, not a MeasureReport exchange with a public server |
 | 10 | Sequencing and costing approach | Foundations before applications; how costs would be estimated by component. Method only, no invented figures | Section 6 | Drafted in the package (method only, no figures) |
-| 11 | Risks, assumptions, open questions | Including the gap: no open data on adolescent mental health service use | All sections | To write |
+| 11 | Risks, assumptions, open questions | Including the gap: no open data on adolescent mental health service use | All sections | Drafted in the package |
 
 ## Order of work
 Sections 1, 3 and 4 first (the content already exists in the design), then 2 and 8 (research), then 5 to 7 (architecture), then 9 (demonstration), then 10 and 11.
