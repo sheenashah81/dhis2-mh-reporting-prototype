@@ -57,7 +57,7 @@ python3 scripts/derive_counts.py
 ```
 Then open http://localhost:8090/fhir/Patient?_count=3 in a browser to see the synthetic records as raw FHIR. The loader refuses to send data to any server other than your own computer.
 
-**3. The DHIS2 side:** run on the author's local DHIS2 2.43.2.1 (see [`docs/local-setup.md`](docs/local-setup.md)), which holds the Sri Lanka build (data set `AMH_MONTHLY`, four data elements, three synthetic clinics, three validation rules; exported in [`data/dhis2-metadata.json`](data/dhis2-metadata.json)).
+**3. The DHIS2 side:** run on the author's local DHIS2 2.43.2.1 (see [`docs/local-setup.md`](docs/local-setup.md)), which holds the Sri Lanka build (data set `AMH_MONTHLY`, four data elements, three synthetic clinics, three validation rules, two charts, a table and a dashboard of the synthetic counts; exported in [`data/dhis2-metadata.json`](data/dhis2-metadata.json)).
 ```
 python3 scripts/import_counts_dhis2.py
 python3 scripts/run_dhis2_validation.py

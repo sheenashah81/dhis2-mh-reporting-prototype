@@ -2,6 +2,99 @@
   "dashboards": [
     {
       "allowedFilters": [],
+      "code": "AMH_DASHBOARD",
+      "dashboardItems": [
+        {
+          "contentCount": 1,
+          "displayText": "SYNTHETIC DEMONSTRATION. Every adolescent, clinic and count on this page is synthetic. Nothing here is real patient, facility or national data. Counts flow from a FHIR server into DHIS2 through scripts in this repository.",
+          "height": 29,
+          "href": "/dashboardItems/SEcCnvX70oO",
+          "id": "SEcCnvX70oO",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "text": "SYNTHETIC DEMONSTRATION. Every adolescent, clinic and count on this page is synthetic. Nothing here is real patient, facility or national data. Counts flow from a FHIR server into DHIS2 through scripts in this repository.",
+          "translations": [],
+          "type": "TEXT",
+          "users": [],
+          "width": 20,
+          "x": 0,
+          "y": 87
+        },
+        {
+          "contentCount": 1,
+          "height": 29,
+          "href": "/dashboardItems/TITUKxQCQI5",
+          "id": "TITUKxQCQI5",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "myKYVtjiMz6"
+          },
+          "width": 20,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "contentCount": 1,
+          "height": 29,
+          "href": "/dashboardItems/aDFHQw2prhA",
+          "id": "aDFHQw2prhA",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "DFUoJZcc8fb"
+          },
+          "width": 20,
+          "x": 0,
+          "y": 29
+        },
+        {
+          "contentCount": 1,
+          "height": 29,
+          "href": "/dashboardItems/tBn6Gfti9LC",
+          "id": "tBn6Gfti9LC",
+          "interpretationCount": 0,
+          "interpretationLikeCount": 0,
+          "reports": [],
+          "resources": [],
+          "translations": [],
+          "type": "VISUALIZATION",
+          "users": [],
+          "visualization": {
+            "id": "Om5dTZ9Gru6"
+          },
+          "width": 20,
+          "x": 0,
+          "y": 58
+        }
+      ],
+      "description": "Illustrative demonstration. All records shown are synthetic. Not real facility or patient data.",
+      "favorites": [],
+      "id": "qsY98wDHnTf",
+      "itemConfig": {
+        "insertPosition": "END"
+      },
+      "layout": {
+        "columns": []
+      },
+      "name": "Adolescent mental health screening, Sri Lanka (synthetic demonstration)",
+      "restrictFilters": false,
+      "translations": []
+    },
+    {
+      "allowedFilters": [],
       "code": "DASH_OPEN_INDICATORS",
       "dashboardItems": [
         {
@@ -666,6 +759,396 @@
     }
   ],
   "visualizations": [
+    {
+      "aggregationType": "DEFAULT",
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "colSubTotals": false,
+      "colTotals": false,
+      "colorSet": "DEFAULT",
+      "columnDimensions": [
+        "dx"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "BXym761UP5T"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "DlU5XbDo0cV"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "R3wkiMsE6Ib"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "rPYCbeFMxxT"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "description": "Synthetic, illustrative data. Oct\u2013Dec 2025 combined, one group of bars per synthetic clinic",
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "pe"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "fontStyle": {},
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": false,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "DFUoJZcc8fb",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "AMH by clinic (synthetic)",
+      "noSpaceBetweenColumns": false,
+      "numberType": "VALUE",
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "BtF3q13Wty9"
+        },
+        {
+          "id": "h3SoKC8L1FU"
+        },
+        {
+          "id": "rczYbC5EGvk"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "202510"
+        },
+        {
+          "id": "202511"
+        },
+        {
+          "id": "202512"
+        }
+      ],
+      "rawPeriods": [
+        "202510",
+        "202511",
+        "202512"
+      ],
+      "regression": false,
+      "regressionType": "NONE",
+      "reportingParams": {
+        "grandParentOrganisationUnit": false,
+        "organisationUnit": false,
+        "parentOrganisationUnit": false,
+        "reportingPeriod": false
+      },
+      "rowDimensions": [
+        "ou"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "seriesKey": {
+        "hidden": false
+      },
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "subtitle": "Illustrative demonstration. All records are synthetic. October to December 2025 combined.",
+      "title": "Adolescent mental health screening by clinic, Sri Lanka (synthetic data)",
+      "topLimit": 0,
+      "translations": [],
+      "type": "COLUMN",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
+    {
+      "aggregationType": "DEFAULT",
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "colSubTotals": false,
+      "colTotals": false,
+      "colorSet": "DEFAULT",
+      "columnDimensions": [
+        "dx"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "BXym761UP5T"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "DlU5XbDo0cV"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "R3wkiMsE6Ib"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "rPYCbeFMxxT"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "description": "Synthetic, illustrative data. Table of the four monthly-form counts per synthetic clinic, October to December 2025 combined.",
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "pe"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "fontStyle": {},
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": false,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "Om5dTZ9Gru6",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "AMH counts by clinic (synthetic)",
+      "noSpaceBetweenColumns": false,
+      "numberType": "VALUE",
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "BtF3q13Wty9"
+        },
+        {
+          "id": "h3SoKC8L1FU"
+        },
+        {
+          "id": "rczYbC5EGvk"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "202510"
+        },
+        {
+          "id": "202511"
+        },
+        {
+          "id": "202512"
+        }
+      ],
+      "rawPeriods": [
+        "202510",
+        "202511",
+        "202512"
+      ],
+      "regression": false,
+      "regressionType": "NONE",
+      "reportingParams": {
+        "grandParentOrganisationUnit": false,
+        "organisationUnit": false,
+        "parentOrganisationUnit": false,
+        "reportingPeriod": false
+      },
+      "rowDimensions": [
+        "ou"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "seriesKey": {
+        "hidden": false
+      },
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "subtitle": "Illustrative demonstration. All records are synthetic. October to December 2025 combined.",
+      "title": "Adolescent mental health screening by clinic, Sri Lanka (synthetic data)",
+      "topLimit": 0,
+      "translations": [],
+      "type": "PIVOT_TABLE",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
+    {
+      "aggregationType": "DEFAULT",
+      "attributeValues": [],
+      "axes": [],
+      "categoryDimensions": [],
+      "categoryOptionGroupSetDimensions": [],
+      "colSubTotals": false,
+      "colTotals": false,
+      "colorSet": "DEFAULT",
+      "columnDimensions": [
+        "dx"
+      ],
+      "completedOnly": false,
+      "cumulativeValues": false,
+      "dataDimensionItems": [
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "BXym761UP5T"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "DlU5XbDo0cV"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "R3wkiMsE6Ib"
+          }
+        },
+        {
+          "dataDimensionItemType": "DATA_ELEMENT",
+          "dataElement": {
+            "id": "rPYCbeFMxxT"
+          }
+        }
+      ],
+      "dataElementGroupSetDimensions": [],
+      "description": "Synthetic, illustrative data. First visits, screened, positive and referred per month, three synthetic clinics combined.",
+      "digitGroupSeparator": "SPACE",
+      "displayDensity": "NORMAL",
+      "favorites": [],
+      "filterDimensions": [
+        "ou"
+      ],
+      "fixColumnHeaders": false,
+      "fixRowHeaders": false,
+      "fontSize": "NORMAL",
+      "fontStyle": {},
+      "hideEmptyColumns": false,
+      "hideEmptyRowItems": "NONE",
+      "hideEmptyRows": false,
+      "hideLegend": false,
+      "hideSubtitle": false,
+      "hideTitle": false,
+      "icons": [],
+      "id": "myKYVtjiMz6",
+      "itemOrganisationUnitGroups": [],
+      "legend": {
+        "showKey": false
+      },
+      "name": "AMH monthly screening cascade (synthetic)",
+      "noSpaceBetweenColumns": false,
+      "numberType": "VALUE",
+      "optionalAxes": [],
+      "organisationUnitGroupSetDimensions": [],
+      "organisationUnitLevels": [],
+      "organisationUnits": [
+        {
+          "id": "NLdIkE9NGXP"
+        }
+      ],
+      "percentStackedValues": false,
+      "periods": [
+        {
+          "id": "202510"
+        },
+        {
+          "id": "202511"
+        },
+        {
+          "id": "202512"
+        }
+      ],
+      "rawPeriods": [
+        "202510",
+        "202511",
+        "202512"
+      ],
+      "regression": false,
+      "regressionType": "NONE",
+      "reportingParams": {
+        "grandParentOrganisationUnit": false,
+        "organisationUnit": false,
+        "parentOrganisationUnit": false,
+        "reportingPeriod": false
+      },
+      "rowDimensions": [
+        "pe"
+      ],
+      "rowSubTotals": false,
+      "rowTotals": false,
+      "series": [],
+      "seriesKey": {
+        "hidden": false
+      },
+      "showData": true,
+      "showDimensionLabels": false,
+      "showHierarchy": false,
+      "skipRounding": false,
+      "sortOrder": 0,
+      "sorting": [],
+      "subscribers": [],
+      "subtitle": "Illustrative demonstration. All records are synthetic. Oct\u2013Dec 2025, three synthetic clinics combined.",
+      "title": " Adolescent mental health screening by month, Sri Lanka (synthetic data)",
+      "topLimit": 0,
+      "translations": [],
+      "type": "COLUMN",
+      "userOrganisationUnit": false,
+      "userOrganisationUnitChildren": false,
+      "userOrganisationUnitGrandChildren": false,
+      "yearlySeries": []
+    },
     {
       "aggregationType": "DEFAULT",
       "attributeValues": [],

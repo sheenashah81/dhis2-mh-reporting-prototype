@@ -102,12 +102,12 @@ def main():
 
 
 def build_analytics():
-    """Tell DHIS2 to include Yearly columns in its analytics tables, then rebuild them.
+    """Tell DHIS2 to include Yearly and Monthly columns in its analytics tables, then rebuild them.
 
     A new DHIS2 database has no 'data output period types' set, so queries by year
     fail until Yearly is added. This is a system setting, not data.
     """
-    call("POST", "/api/configuration/dataOutputPeriodTypes", [{"name": "Yearly"}])
+    call("POST", "/api/configuration/dataOutputPeriodTypes", [{"name": "Yearly"}, {"name": "Monthly"}])
     job = call("POST", "/api/resourceTables/analytics")["response"]
     for _ in range(90):
         time.sleep(4)
