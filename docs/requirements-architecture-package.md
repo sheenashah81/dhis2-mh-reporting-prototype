@@ -291,8 +291,40 @@ That individual-level records in a standard format can be turned into the same a
 - Consent handling for adolescents, in-country hosting or Ministry approval, or behaviour at national scale.
 - Anything about real clinics, adolescents or services. All records are synthetic; the only real data in the repository is four World Bank country indicators from an earlier part of the build.
 
+## 10. Sequencing and costing approach
+
+A method, not a plan and not an estimate. It states the order in which the components in section 6 would be put in place and how their costs would be worked out once a country team supplies the inputs. It contains no cost figures, because none can be derived from the sources read, and it is not a proposal for any ministry.
+
+### Sequencing principle
+Foundations first, applications second: a point-of-care application is only worth connecting once identity, facility and provider checks and shared codes exist for it to use (design choice 5, section 6). The one exception is the manual route (B0), which needs only DHIS2 and a form, so it can start earliest and gives a baseline to reconcile later derived counts against (IR-21).
+
+| Phase | Purpose | What is done | Depends on | Decision before moving on |
+|---|---|---|---|---|
+| 0. Confirm what exists | Avoid rebuilding national components | Establish, from the Ministry, which registries, record services and DHIS2 instances are live and who runs them; close the six gaps in section 5 as far as documents allow | Ministry access | Which components are reused, which are missing |
+| 1. Governance and content | Settle the rules the systems enforce | Adolescent consent and access rules (IR-14); screening instrument and referral pathway agreed by clinical leads (IR-11); code lists chosen after licence checks (IR-10); hosting rules confirmed (IR-17, IR-19) | Phase 0 | Approved rules and code lists |
+| 2. Manual reporting | Get a trustworthy baseline | Route B0: the monthly form and three validation rules in the national DHIS2, for a small set of facilities; training and supervision; reporting-rate and data-quality review | Phase 1 (form content) | Reporting is regular and passes the rules |
+| 3. Identity and exchange | Let records and counts flow automatically | Connect to the identity, facility and provider registries (A1, A2); implement the national FHIR profile and the exchange route; send individual records to the national record (A3); derive counts and import them (B1) | Phases 0 and 1; registries live | Derived counts reconcile with manual ones |
+| 4. Applications and scale | Reduce double entry | Connect point-of-care applications to the exchange; extend to more facilities in stages; retire manual entry only where derived counts have been reconciled | Phase 3 | Adoption and data-quality indicators (M&E framework) |
+
+Phases 1 and 2 can overlap; phase 3 cannot start before the registries it needs are confirmed live. Each phase ends with a decision, so a stop or a change of course is possible at any gate.
+
+### Costing method
+1. **List the components actually needed**, from the phase 0 result, using section 6. A component that already exists nationally costs only its connection, not its construction.
+2. **For each component, list cost lines by category:** hosting and infrastructure; software (licences, or development and customisation effort); integration and testing; content (code lists, form design, profile work); training; supervision and support; governance and security review.
+3. **Separate one-time from recurring cost.** Hosting, support, licence renewals and refresher training recur every year and are the usual cause of an under-estimate; they are shown as annual lines.
+4. **Tie each line to a unit that drives it:** number of facilities, users, trainees, supported systems or months of effort. A line without a driver is a placeholder and is marked as one.
+5. **Take prices from the country's own sources** (existing contracts, government rates, procurement records), not from other countries, and record each source and date. Where none exists, the line stays blank rather than filled with an assumption.
+6. **Show ranges and the assumptions behind them,** and re-run the totals when phase 0 or a pilot changes a driver.
+7. **Report cost per component and per phase,** so a funder can see what each gate buys.
+
+A costing template in a spreadsheet would follow this structure. Whether a published digital health costing tool exists and fits was not checked and is an open question.
+
+### What this does not do
+It does not estimate effort or cost, does not assume any component exists, and does not replace national planning. The sequence is a design argument from the dependencies in section 6; the demonstration does not test it.
+
 ## Open questions for later sections
 - Which screening questionnaire and referral threshold are used nationally (to research; none is assumed here).
 - The age bands and sex disaggregation required for equity analysis.
 - Consent and privacy rules for adolescents, and who may see which data.
 - Whether WHO or the Ministry of Health has indicator guidance for adolescent mental health service reporting, and whether mhGAP has been adapted nationally in Sri Lanka (section 8).
+- Whether a published digital health costing tool exists and suits this scope (section 10).
