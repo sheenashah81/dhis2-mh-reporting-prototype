@@ -1,6 +1,6 @@
 # Monitoring and evaluation framework: adolescent mental health reporting, Sri Lanka
 
-Draft 0.1, 2026-11-10. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. This is a design for how a real deployment of the reporting tool in `docs/requirements-architecture-package.md` would be monitored. Nothing here describes a deployed system, and no figure in this document comes from real services.
+Draft 0.2, 2026-11-10. Independent portfolio prototype; not affiliated with WHO, UNICEF, the DHIS2 team or any ministry of health. This is a design for how a real deployment of the reporting tool in `docs/requirements-architecture-package.md` would be monitored. Nothing here describes a deployed system, and no figure in this document comes from real services.
 
 ## 1. Purpose and questions
 The framework answers four questions about the reporting tool and the exchange behind it:
@@ -62,6 +62,7 @@ X1 to X3 depend on an interoperability layer and registries that the sources do 
 | E2 | Sex and age bands | Whether the counts can be shown by sex and age band, and whether those breakdowns are complete (disaggregation is an open question in the package) | DHIS2 | Annually |
 | E3 | Small-number handling | Outputs shown below the agreed small-number threshold / outputs released (target: none) | Output review | Quarterly |
 | E4 | Access review | Users with access beyond their role or organisation unit found in the review / users reviewed | DHIS2 user audit | Twice a year |
+| E6 | Adolescent and caregiver feedback | Whether adolescents or caregivers are asked, in a way suited to their age and with their agreement, what they think of the screening and referral they received, and how many views were gathered and acted on (design: gathered only under the ethics rules in section 6) | Periodic structured feedback | Annually |
 | E5 | Cascade shares | Share of first visits screened; share of those screened who screen positive; share of positives referred | DHIS2 | Monthly |
 
 E5 describes service activity, with definitions shown beside each figure (FR-11). A low or high share is a prompt for questions, not a finding about quality.
@@ -85,13 +86,30 @@ If a language model is used to draft a summary of dashboard figures (for example
 8. **Stop rule.** If more than a few corrections are needed in one summary, the draft is discarded and written by hand, and the reason is noted for the next review.
 
 ## 6. Evaluation (beyond monitoring)
-Monitoring cannot show whether the tool improves anything. A fuller evaluation would need a comparison (for example staged rollout across districts, comparing districts that started earlier with later ones) and outcome measures that this reporting does not collect. It would be designed with the Ministry and an ethics review, and is out of scope for the prototype.
+It would follow the standards in section 9: independence and impartiality, ethical review before any data is collected from or about adolescents, informed consent from parents or guardians and assent from adolescents where applicable, and results shared back. Monitoring cannot show whether the tool improves anything. A fuller evaluation would need a comparison (for example staged rollout across districts, comparing districts that started earlier with later ones) and outcome measures that this reporting does not collect. It would be designed with the Ministry and an ethics review, and is out of scope for the prototype.
 
 ## 7. What the prototype shows
 The synthetic demonstration lets some of these indicators be computed on synthetic data: for example the validation pass rate and the cascade shares (Q1, E5), and the agreement between derived and expected counts, which stands in for Q4. None is a result about real services. Indicators that need real users, real reporting dates, an exchange log or field checks (U2 to U6, Q3, Q5, X1 to X4, E1 to E4) cannot be shown.
 
-## 8. Limits and open questions
+## 8. Alignment with public UN and UNICEF standards
+A project that reports on children's and adolescents' health should be read against the public standards that United Nations bodies apply to this kind of work. The table lists what was found and read in the sources named, and how the framework responds. It is a self-check by the author, not a claim of compliance or of any association with the bodies named.
+
+| Standard (public source) | What it requires or says | How this framework responds | Gap |
+|---|---|---|---|
+| Convention on the Rights of the Child (UNICEF text), Articles 3, 12, 16, 24: best interests as a primary consideration; the child's right to express views; no arbitrary or unlawful interference with privacy; the highest attainable standard of health | Rights framing for every action involving children | Aggregate-only reporting and small-number rules protect privacy (X5, E3); feedback indicator E6 reflects the right to be heard; equity indicators E1, E2 reflect the right to health for all groups | No adolescent was consulted in this design; E6 is a proposal only |
+| UN Principles on Personal Data Protection and Privacy (UN High-Level Committee on Management, 11 October 2018; non-binding) | Includes proportionality and necessity, retention limits, accuracy, confidentiality, security, transparency, transfers to third parties, accountability, and risk-benefit assessment through the data cycle | Only four counts collected; individual records kept out of DHIS2 (FR-12, X5); access review (E4); AI-summary steps (section 5). Retention periods and transfers to third parties are not yet specified | A written data protection impact assessment, retention rule and transfer rule are needed before any real deployment |
+| UNICEF Procedure on Ethical Standards in Research, Evaluation, Data Collection and Analysis (2021, effective 1 April 2021) | Binding on UNICEF and its partners; covers ethical oversight, consent and assent, and protection of children's rights in evidence work. Only a summary from search results was read; the document itself could not be retrieved | Section 6 requires ethical review, consent and assent before any evaluation data is collected; the prototype collects none | Read the procedure in full before designing any real data collection; check whether a newer version exists |
+| UNEG Norms and Standards for Evaluation (2016) | 14 norms, including utility, credibility, independence, impartiality, ethics, transparency, and human rights and gender equality | Section 6 follows independence, ethics and transparency; E2 supports sex-disaggregated analysis | Only the list of norms was seen, not their text |
+| UNICEF Strategic Plan 2022-2025 and its results framework | Mental health and psychosocial well-being is one of 18 results areas; the framework has indicators at impact, outcome and output levels | No alignment of this framework's indicators to the plan's indicators has been made, because the indicator wording was not read | Read the results framework and decide whether any indicator here should map to it |
+
+The UN Charter is the founding treaty of the United Nations. It does not set operational standards for a reporting tool, and this framework takes the instruments above as its working form: rights of the child, data protection and ethics in evidence work. The author may wish to confirm that reading.
+
+## 9. Standards used in the evaluation section
+Independence, impartiality, ethics and transparency (UNEG) and the ethics and consent requirements above guide section 6. Specific procedural steps are to be taken from the documents themselves.
+
+## 10. Limits and open questions
 - The indicator definitions are a design proposal; the Ministry and service managers would need to agree, change or drop them.
 - DHIS2 features named here (reporting rates, completion dates, approval, usage statistics, outlier analysis) are standard DHIS2 functions as understood by the author; each should be confirmed on the version in use before the indicator is relied on.
 - Deadlines, thresholds, margins and sample sizes are not set. They are decisions for the country team.
+- The UNICEF ethics procedure, the UNEG norms and the UNICEF results framework were not read in full; section 8 records what was seen.
 - Whether Sri Lankan guidance on adolescent mental health reporting indicators exists was not found (package section 8).
