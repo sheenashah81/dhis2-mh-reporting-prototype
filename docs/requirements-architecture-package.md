@@ -136,33 +136,8 @@ The sources read are silent on six points, listed here so the architecture and t
 A design for how adolescent mental health screening and reporting connects to the national components named in the standards. It is not a description of systems running in Sri Lanka. Component names follow the national standards (NDHGS v2); the OpenHIE role in brackets is the author's mapping.
 
 ### Diagram
-```mermaid
-flowchart LR
-  subgraph FAC["Facility"]
-    POC["Point-of-care application"]
-  end
-  subgraph NAT["National services (Ministry of Health hosting)"]
-    IL["Interoperability layer<br/>(gap: not described in sources)"]
-    MPI["Master Patient Index<br/>(client registry)"]
-    FR["Healthcare Facility Registry<br/>(facility registry)"]
-    PR["Healthcare Provider Registry<br/>(health worker registry)"]
-    TS["Terminology<br/>(gap: service not described)"]
-    NEHR["National Electronic Health Record<br/>(shared health record)"]
-  end
-  DH["DHIS2<br/>(aggregate reporting)"]
-
-  POC -- "A1 resolve PHN" --> IL
-  IL --> MPI
-  POC -- "A2 check HIN and provider ID" --> IL
-  IL --> FR
-  IL --> PR
-  POC -- "A3 FHIR: Patient, Encounter,<br/>risk assessment, care plan" --> IL
-  IL --> NEHR
-  IL -. "codes" .-> TS
-  NEHR -- "B1 monthly counts per facility" --> DH
-  POC -. "B0 manual entry where no<br/>point-of-care application exists" .-> DH
-```
-Solid arrows are the main flows; dotted arrows are supporting or alternative routes. The diagram renders as a picture on GitHub; in a plain text editor it shows as code.
+![Reference architecture: point-of-care application, interoperability layer, national registries, national electronic health record and DHIS2, with individual flow A1-A3 and aggregate flows B0-B1](figures/architecture.svg)
+Solid arrows are the main flows; dashed outlines mark components the sources do not describe (gaps); the dotted line is the alternative route for facilities without a point-of-care application. The editable source is `figures/architecture.mmd` (Mermaid).
 
 ### The two flows
 | Step | Flow | What happens | Requirements |

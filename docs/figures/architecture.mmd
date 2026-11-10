@@ -1,0 +1,24 @@
+flowchart LR
+  subgraph FAC["Facility"]
+    POC["Point-of-care application"]
+  end
+  subgraph NAT["National services (Ministry of Health hosting)"]
+    IL["Interoperability layer<br/>(gap: not described in sources)"]
+    MPI["Master Patient Index<br/>(client registry)"]
+    FR["Healthcare Facility Registry<br/>(facility registry)"]
+    PR["Healthcare Provider Registry<br/>(health worker registry)"]
+    TS["Terminology<br/>(gap: service not described)"]
+    NEHR["National Electronic Health Record<br/>(shared health record)"]
+  end
+  DH["DHIS2<br/>(aggregate reporting)"]
+
+  POC -- "A1 resolve PHN" --> IL
+  IL --> MPI
+  POC -- "A2 check HIN and provider ID" --> IL
+  IL --> FR
+  IL --> PR
+  POC -- "A3 FHIR: Patient, Encounter,<br/>risk assessment, care plan" --> IL
+  IL --> NEHR
+  IL -. "codes" .-> TS
+  NEHR -- "B1 monthly counts per facility" --> DH
+  POC -. "B0 manual entry where no<br/>point-of-care application exists" .-> DH

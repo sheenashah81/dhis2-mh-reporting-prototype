@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 700" width="1020" height="700" role="img" aria-label="Reference architecture diagram">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<style>.t{font:600 14px Helvetica,Arial,sans-serif;fill:#1b2a41}.s{font:12px Helvetica,Arial,sans-serif;fill:#44546a}.l{font:12px Helvetica,Arial,sans-serif;fill:#222;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.g{font:600 13px Helvetica,Arial,sans-serif;fill:#3b5b92}.h{font:700 15px Helvetica,Arial,sans-serif;fill:#1b2a41}</style>
+<rect width="1020" height="700" fill="#ffffff"/>
+<text x="20" y="28" class="h">Reference architecture: adolescent mental health information exchange (design)</text>
+<rect x="20" y="210" width="190" height="200" rx="10" fill="#f6f6f6" stroke="#888" stroke-width="1.2"/><text x="115" y="232" text-anchor="middle" class="g">Facility</text>
+<rect x="40" y="280" width="150" height="64" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="1.6"/><text x="115.0" y="306.0" text-anchor="middle" class="t">Point-of-care</text><text x="115.0" y="326.0" text-anchor="middle" class="s">application</text>
+<rect x="250" y="50" width="540" height="540" rx="10" fill="#fafcff" stroke="#3b5b92" stroke-width="1.2"/><text x="520" y="74" text-anchor="middle" class="g">National services (Ministry of Health hosting)</text>
+<rect x="280" y="280" width="150" height="80" rx="8" fill="#fff6e5" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="6 4"/><text x="355.0" y="314.0" text-anchor="middle" class="t">Interoperability</text><text x="355.0" y="334.0" text-anchor="middle" class="s">layer: GAP</text>
+<rect x="530" y="92" width="230" height="60" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="1.6"/><text x="645.0" y="116.0" text-anchor="middle" class="t">Master Patient Index</text><text x="645.0" y="136.0" text-anchor="middle" class="s">client registry</text>
+<rect x="530" y="172" width="230" height="60" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="1.6"/><text x="645.0" y="196.0" text-anchor="middle" class="t">Facility Registry (HIN)</text><text x="645.0" y="216.0" text-anchor="middle" class="s">facility registry</text>
+<rect x="530" y="252" width="230" height="60" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="1.6"/><text x="645.0" y="276.0" text-anchor="middle" class="t">Provider Registry</text><text x="645.0" y="296.0" text-anchor="middle" class="s">health worker registry</text>
+<rect x="530" y="332" width="230" height="60" rx="8" fill="#fff6e5" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="6 4"/><text x="645.0" y="356.0" text-anchor="middle" class="t">Terminology: GAP</text><text x="645.0" y="376.0" text-anchor="middle" class="s">service not described</text>
+<rect x="530" y="430" width="230" height="84" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="1.6"/><text x="645.0" y="466.0" text-anchor="middle" class="t">National Electronic</text><text x="645.0" y="486.0" text-anchor="middle" class="s">Health Record (shared record)</text>
+<rect x="840" y="430" width="160" height="84" rx="8" fill="#eef3fb" stroke="#3b5b92" stroke-width="1.6"/><text x="920.0" y="466.0" text-anchor="middle" class="t">DHIS2</text><text x="920.0" y="486.0" text-anchor="middle" class="s">aggregate reporting</text>
+<g stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<line x1="190" y1="312" x2="278" y2="312"/>
+<line x1="430" y1="300" x2="528" y2="124"/>
+<line x1="430" y1="310" x2="528" y2="204"/>
+<line x1="430" y1="322" x2="528" y2="284"/>
+<line x1="430" y1="345" x2="528" y2="440" />
+<line x1="760" y1="472" x2="838" y2="472"/>
+</g>
+<line x1="430" y1="335" x2="528" y2="362" stroke="#b26a00" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<path d="M115 344 L115 640 L920 640 L920 516" fill="none" stroke="#333" stroke-width="1.6" stroke-dasharray="2 5" marker-end="url(#ar)"/>
+<text x="198" y="302" class="l">A1-A3</text>
+<text x="479" y="216" text-anchor="middle" class="l">A1 PHN</text>
+<text x="479" y="261" text-anchor="middle" class="l">A2 HIN</text>
+<text x="479" y="307" text-anchor="middle" class="l">A2 provider</text>
+<text x="479" y="396" text-anchor="middle" class="l">A3 FHIR records</text>
+
+<text x="770" y="462" class="l">B1 monthly</text>
+<text x="772" y="478" class="l">counts</text>
+<text x="140" y="660" class="l">B0 manual entry where no point-of-care application exists</text>
+<g transform="translate(20,675)"><line x1="0" y1="0" x2="34" y2="0" stroke="#333" stroke-width="1.6" marker-end="url(#ar)"/><text x="42" y="4" class="l">main flow</text><rect x="140" y="-8" width="30" height="14" rx="3" fill="#fff6e5" stroke="#b26a00" stroke-dasharray="4 3"/><text x="178" y="4" class="l">gap: not described in the sources read</text><line x1="440" y1="0" x2="474" y2="0" stroke="#333" stroke-width="1.6" stroke-dasharray="2 5"/><text x="482" y="4" class="l">alternative route</text></g>
+</svg>
