@@ -4,6 +4,7 @@
 # The DHIS2 tests need a DHIS2 instance holding the Sri Lanka build and are skipped here
 # (the reason is printed). They are run locally; see README.md.
 # All data is synthetic.
+# Runner pinned to ubuntu-24.04: the newer ubuntu-latest image no longer offers Python 3.9.
 name: tests
 
 on:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   offline:
     name: Synthetic data (offline), Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -30,7 +31,7 @@ jobs:
 
   fhir:
     name: FHIR server and derived counts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       fhir:
         image: hapiproject/hapi:v7.4.0
