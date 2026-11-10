@@ -62,7 +62,14 @@ Then open http://localhost:8090/fhir/Patient?_count=3 in a browser to see the sy
 python3 scripts/import_counts_dhis2.py
 python3 scripts/run_dhis2_validation.py
 ```
-*Not yet verified:* rebuilding the Sri Lanka build on a fresh DHIS2 instance from the exported metadata. That is the next verification step.
+**Rebuild on a fresh DHIS2.** The exported metadata rebuilds the whole Sri Lanka build on an empty DHIS2 2.43.2.1 (verified 2026-11-10 on a throwaway instance: 34 objects imported with none rejected, all 16 tests passing, charts and dashboard returning the same figures as the original). With your own empty instance on `DHIS2_URL`:
+```
+python3 scripts/rebuild_dhis2_from_export.py             # import the metadata, switch on monthly analytics
+python3 scripts/import_counts_dhis2.py                   # send the synthetic counts from the FHIR server
+python3 scripts/rebuild_dhis2_from_export.py --analytics # charts read analytics tables, so rebuild them
+python3 scripts/run_dhis2_validation.py
+```
+`scripts/build_dhis2.py` additionally loads the 449 values of the earlier World Bank build (needed only for the test that checks that build).
 
 **Automated testing on GitHub.** Every push runs [`.github/workflows/tests.yml`](.github/workflows/tests.yml) on GitHub's own machines: the nine offline tests on Python 3.9 and 3.12, and a job that starts a FHIR server in a container, loads the synthetic records and checks the derived counts. The 4 tests that need DHIS2 are skipped there, with the reason shown, and are run locally. Results are on the repository's **Actions** tab; the badge above shows the latest.
 

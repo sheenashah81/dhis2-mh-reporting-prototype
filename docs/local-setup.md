@@ -34,6 +34,19 @@ A new DHIS2 database has no "data output period types" set, so analytics queries
 
 The Sri Lanka adolescent screening data is monthly, so Monthly must be in the same setting. Found 2026-11-10: with only Yearly set, the Data Visualizer's period type list offered Yearly only and monthly analytics queries returned no rows (the log showed `column ax.monthly does not exist`). Imported data also does not appear in charts until the analytics tables are rebuilt (`POST /api/resourceTables/analytics`), because they had last run before the screening data was imported. After adding Monthly and rebuilding, the analytics totals matched the expected counts (visits 90, screened 69, positive 25, referred 16). This setting is not part of the metadata export, so a rebuild on a fresh DHIS2 must set it (the build script now does).
 
+## Rebuilding on a fresh DHIS2 (verified 2026-11-10)
+Start a separate empty DHIS2 (its own database; here on port 8081 so it does not touch the main instance), then run from the project folder with `DHIS2_URL=http://localhost:8081`:
+
+| Step | Command |
+|---|---|
+| Import the exported metadata and set Yearly + Monthly analytics output | `python3 scripts/rebuild_dhis2_from_export.py` |
+| Load the 449 values of the earlier World Bank build (optional; the test that checks that build needs them) | `python3 scripts/build_dhis2.py` |
+| Send the screening counts derived from the FHIR server | `python3 scripts/import_counts_dhis2.py` |
+| Rebuild the analytics tables (charts read these) | `python3 scripts/rebuild_dhis2_from_export.py --analytics` |
+| Check | `python3 scripts/run_dhis2_validation.py` and `python3 -m unittest discover -s tests -v` |
+
+Result on a brand-new instance: 34 metadata objects created, 0 ignored; 36 screening values equal the FHIR-derived counts; 0 validation violations; 16 of 16 tests pass; the pivot table, both charts' analytics query (12 rows, total 200 = 90 + 69 + 25 + 16) and the dashboard layout match the original. One difference in a re-export: `rawPeriods` on saved charts is empty on the rebuilt instance (DHIS2 fills this cache when a chart is saved in the browser); the charts still return the correct data from their periods. Not part of the export, and set by the scripts: the data output period types.
+
 ## Finding apps
 The nine-dot menu in DHIS2 2.43 is a search box that lists only eight "Top apps". Choose **Browse apps** or type the app name. Direct addresses: `/apps/data-visualizer`, `/apps/maintenance`, `/apps/metadata-management`, `/apps/data-administration`, `/apps/maps`, `/apps/dashboard`.
 
