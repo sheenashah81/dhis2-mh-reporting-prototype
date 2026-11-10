@@ -15,6 +15,7 @@ Not affiliated with, or endorsed by, WHO, UNICEF, the DHIS2 team or any ministry
 | The sources behind every claim about Sri Lanka, and what could not be found | [`docs/research-sri-lanka.md`](docs/research-sri-lanka.md) |
 | The clinic form design: data elements, validation rules, user roles | [`docs/system-design.md`](docs/system-design.md) |
 | Licence check for every dataset used or rejected | [`data/licence-check.md`](data/licence-check.md) |
+| How a real deployment would be monitored: 21 indicators for use, data quality, exchange and equity, and review steps for AI-assisted summaries | [`docs/me-framework.md`](docs/me-framework.md) |
 | Every step, how it was verified, and what is next | [`docs/progress-log.md`](docs/progress-log.md) |
 | Running the demonstration | below |
 
