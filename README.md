@@ -86,4 +86,10 @@ DHIS2 2.43.2.1 (BSD-3-Clause), HAPI FHIR 7.4.0 serving FHIR R4 (4.0.1), Python s
 
 ## Licence of this repository
 
-To be decided before this repository is made public. Dataset licences are recorded in [`data/licence-check.md`](data/licence-check.md).
+| Material | Licence |
+|---|---|
+| Code: `scripts/`, `tests/`, `.github/`, the Docker Compose files | [MIT](LICENSE) |
+| Written material and data authored here: `docs/`, this README, the synthetic data and the DHIS2 metadata export in `data/` | [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.txt) |
+| World Bank indicator values in `data/` | Keep their own CC BY 4.0 terms and attribution; see [`data/licence-check.md`](data/licence-check.md) |
+
+Copyright (c) 2026 Sheena Shah. Reuse is welcome with attribution. The licences cover this repository only: they do not grant any right to the names or logos of WHO, UNICEF, the DHIS2 team or any ministry, with none of which this project is affiliated. DHIS2 (BSD-3-Clause) and HAPI FHIR are separate software, run from their own container images and not redistributed here.
