@@ -289,7 +289,7 @@ That individual-level records in a standard format can be turned into the same a
 - ADX exchange. Counts go in through the DHIS2 data value interface; whether ADX is accepted was not tested.
 - An interoperability layer, registries, a national health record or a point-of-care application. The FHIR server stands in for all of them.
 - Consent handling for adolescents, in-country hosting or Ministry approval, or behaviour at national scale.
-- Anything about real clinics, adolescents or services. All records are synthetic; the only real data in the repository is four World Bank country indicators from an earlier part of the build.
+- Anything about real clinics, adolescents or services. All records are synthetic; the only real data in the repository is three World Bank country indicators (prenatal care, suicide mortality and population aged 0 to 14; 449 values for eight countries, CC BY 4.0) held by the earlier build. Licences for four Sri Lanka indicators are recorded in `data/licence-check.md`, but their values are not yet loaded.
 
 ## 10. Sequencing and costing approach
 
