@@ -192,9 +192,10 @@
           "y": 40
         }
       ],
+      "description": "Earlier build, kept as a working example of the scripts. World Bank indicators (CC BY 4.0), eight countries. Superseded on 2026-11-07 by the Sri Lanka adolescent mental health dashboard.",
       "favorites": [],
       "id": "x381cc38fa9",
-      "name": "Open indicators: prenatal care and mental health context",
+      "name": "Earlier build: open indicators, prenatal care and mental health context",
       "restrictFilters": false,
       "translations": []
     }
