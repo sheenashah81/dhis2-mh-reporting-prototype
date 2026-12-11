@@ -6,3 +6,4 @@ private/
 .venv/
 __pycache__/
 dhis.conf
+CLAUDE.md
